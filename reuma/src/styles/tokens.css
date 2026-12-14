@@ -1,0 +1,53 @@
+/* Design tokens. Licensed faces replace the two family names below — nowhere else. */
+@font-face {
+  font-family: 'Frank Ruhl Libre';
+  src: url('/fonts/frank-ruhl-libre.woff2') format('woff2');
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Assistant';
+  src: url('/fonts/assistant.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --oat: #f7f3eb;   /* page ground */
+  --sand: #efe8da;  /* secondary sections, cards */
+  --clay: #ba8464;  /* quiet decoration, draft markings (not for small text: 2.9:1 on oat) */
+  --terra: #b05c3e; /* accent only: buttons, step numbers, rules, focus */
+  --ink: #2e2620;   /* all body text */
+  --ink-quiet: #6b5647; /* secondary text — 6.5:1 on oat, passes AA */
+  --terra-deep: #9a4f34; /* button hover */
+
+  --font-heading: 'Frank Ruhl Libre', 'Times New Roman', serif;
+  --font-body: 'Assistant', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+
+  --fs-hero: clamp(2.25rem, 1.6rem + 3.2vw, 4.5rem);      /* 36 → 72 */
+  --fs-h2: clamp(1.75rem, 1.35rem + 1.9vw, 2.875rem);     /* 28 → 46 */
+  --fs-said: clamp(1.5rem, 1.25rem + 1.1vw, 2.125rem);    /* S2 sentences */
+  --fs-body: clamp(1.0625rem, 1.03rem + 0.12vw, 1.125rem);/* 17 → 18 */
+  --fs-small: clamp(0.906rem, 0.89rem + 0.06vw, 0.9375rem);/* 14.5 → 15 */
+
+  --lh-body: 1.75;
+  --lh-heading: 1.2;
+
+  --gutter: 20px;
+  --section: 72px;
+  --measure: 720px;
+  --wide: 1200px;
+
+  --tap: 48px;
+  --radius: 2px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@media (min-width: 768px) {
+  :root { --gutter: 48px; --section: 104px; }
+}
+@media (min-width: 1024px) {
+  :root { --section: 128px; }
+}

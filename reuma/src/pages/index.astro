@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import { site } from '../content/site';
+import { DRAFT, assertNothingPending, isPending } from '../lib/pending';
+import S1Hero from '../components/sections/S1Hero.astro';
+import S2Recognition from '../components/sections/S2Recognition.astro';
+import S3Category from '../components/sections/S3Category.astro';
+import S4Process from '../components/sections/S4Process.astro';
+import S5About from '../components/sections/S5About.astro';
+import S6Testimonials from '../components/sections/S6Testimonials.astro';
+import S7Faq from '../components/sections/S7Faq.astro';
+import S8Close from '../components/sections/S8Close.astro';
+import StickyBar from '../components/StickyBar.astro';
+import Footer from '../components/Footer.astro';
+import DraftBadge from '../components/DraftBadge.astro';
+
+// Production guard: fail — do not warn — while anything required is a placeholder.
+assertNothingPending(site);
+
+const { meta } = site;
+const domain = isPending(meta.domain) ? undefined : (meta.domain as string).replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <meta name="theme-color" content="#F7F3EB" />
+    {DRAFT && <meta name="robots" content="noindex, nofollow" />}
+    {domain && <link rel="canonical" href={`${domain}/`} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="he_IL" />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    {domain && <meta property="og:url" content={`${domain}/`} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/frank-ruhl-libre.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/assistant.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">דילוג לתוכן</a>
+    <S1Hero />
+    <main id="main">
+      <S2Recognition />
+      <S3Category />
+      <S4Process />
+      <S5About />
+      <S6Testimonials />
+      <S7Faq />
+      <S8Close />
+    </main>
+    <Footer />
+    <StickyBar />
+    {DRAFT && <DraftBadge />}
+    <script src="../scripts/main.ts"></script>
+  </body>
+</html>

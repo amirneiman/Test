@@ -1,0 +1,17 @@
+---
+/** Logo stand-in: the wordmark in the heading serif, set deliberately. */
+import { site } from '../content/site';
+interface Props { class?: string; as?: 'span' | 'p' }
+const { class: cls } = Astro.props;
+---
+<span class:list={['wordmark', cls]}>{site.brand.wordmark}</span>
+<style>
+  .wordmark {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 1.5rem;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: var(--ink);
+  }
+</style>

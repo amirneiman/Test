@@ -1,0 +1,78 @@
+---
+/** S1 — recognition, not impressiveness. Opens with the visitor, not with Reuma. */
+import { site } from '../../content/site';
+import Photo from '../Photo.astro';
+import WhatsAppLink from '../WhatsAppLink.astro';
+import Wordmark from '../Wordmark.astro';
+const { hero, images } = site;
+---
+<header class="topbar">
+  <div class="topbar__inner"><Wordmark /></div>
+</header>
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="hero__media">
+    <Photo
+      photo={images.heroWide}
+      desktop={images.heroPortrait}
+      sizes="100vw"
+      desktopSizes="(min-width: 1440px) 560px, 42vw"
+      eager
+      fill
+    />
+  </div>
+  <div class="hero__text">
+    <h1 id="hero-heading" class="hero__heading">
+      {hero.heading.map((line) => <span class="hero__line">{line}</span>)}
+    </h1>
+    <p class="hero__sub">{hero.sub}</p>
+    <WhatsAppLink label={hero.cta} class="hero__cta" />
+  </div>
+</section>
+
+<style>
+  .topbar { background: var(--oat); }
+  .topbar__inner {
+    max-width: var(--wide);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    height: 56px;
+    display: flex;
+    align-items: center;
+  }
+
+  .hero__media { height: 44svh; min-height: 240px; }
+  .hero__text { padding: 28px var(--gutter) 44px; }
+  .hero__heading { font-size: var(--fs-hero); line-height: 1.12; letter-spacing: -0.005em; }
+  .hero__line { display: block; }
+  .hero__sub {
+    margin-top: 14px;
+    font-family: var(--font-heading);
+    font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.75rem);
+    color: var(--ink-quiet);
+  }
+  .hero__text :global(.hero__cta) { margin-top: 26px; }
+
+  @media (min-width: 768px) {
+    .hero__media { height: 52svh; }
+    .hero__text { padding-top: 48px; padding-bottom: 72px; }
+  }
+
+  /* Desktop: split — type right, portrait left. Never full screen. */
+  @media (min-width: 1024px) {
+    .hero {
+      max-width: var(--wide);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      grid-template-areas: 'text media'; /* RTL: first column is on the right */
+      gap: clamp(40px, 6vw, 96px);
+      align-items: center;
+      height: min(calc(88svh - 56px), 760px);
+      min-height: 520px;
+      padding-bottom: 40px;
+    }
+    .hero__text { grid-area: text; padding: 0; }
+    .hero__media { grid-area: media; height: 100%; min-height: 0; }
+  }
+</style>

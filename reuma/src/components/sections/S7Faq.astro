@@ -1,0 +1,73 @@
+---
+/** S7 — remove fear of the unknown. Accordion, closed by default, keyboard operable. */
+import { site } from '../../content/site';
+import { resolve } from '../../lib/pending';
+import Photo from '../Photo.astro';
+const { faq, images } = site;
+---
+<section class="section" aria-labelledby="s7-heading">
+  <div class="container">
+    <h2 id="s7-heading" class="sr-only">{faq.srHeading}</h2>
+    <div class="space">
+      <Photo photo={images.space} sizes="(min-width: 816px) 720px, calc(100vw - 40px)" />
+    </div>
+    <div class="faq" data-accordion>
+      {faq.items.map((item, i) => {
+        const a = resolve(item.a);
+        return (
+          <div class="faq__item">
+            <h3 class="faq__q">
+              <button type="button" id={`faq-q-${i}`} aria-expanded="false" aria-controls={`faq-a-${i}`}>
+                <span>{item.q}</span>
+                <svg class="faq__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M8 2v12" /></svg>
+              </button>
+            </h3>
+            <div class="faq__panel" id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`}>
+              <div class="faq__inner">
+                {a.value && <p class:list={{ 'is-draft': a.isDraft }}>{a.value}</p>}
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .space { margin-bottom: 56px; }
+  .faq { border-top: 1px solid rgb(186 132 100 / 0.45); }
+  .faq__item { border-bottom: 1px solid rgb(186 132 100 / 0.45); }
+  .faq__q { font-size: inherit; }
+  .faq__q button {
+    all: unset;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 64px;
+    padding: 16px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .faq__q button:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; }
+  .faq__icon {
+    width: 16px; height: 16px; flex: none;
+    stroke: var(--terra); stroke-width: 1.5; fill: none;
+    transition: transform 0.3s var(--ease);
+  }
+  .faq__icon path { transition: opacity 0.3s; }
+  [aria-expanded='true'] .faq__icon { transform: rotate(45deg); }
+
+  /* Collapsed only when JS runs; without JS every answer stays readable. */
+  .faq__panel { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.35s var(--ease); }
+  :global(.js) .faq__panel:not(.is-open) { grid-template-rows: 0fr; }
+  .faq__inner { overflow: hidden; }
+  .faq__inner p { padding: 0 0 24px; padding-inline-end: 36px; }
+  .faq__inner p.is-draft { margin: 18px 6px 30px; padding-bottom: 0; }
+</style>

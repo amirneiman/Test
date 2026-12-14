@@ -1,0 +1,51 @@
+---
+/** S5 — a person, not a CV. Background is one quiet line at the end. */
+import { site } from '../../content/site';
+import { resolve } from '../../lib/pending';
+import Photo from '../Photo.astro';
+const { about, images } = site;
+const bio = resolve(about.bio);
+const bg = resolve(about.background);
+---
+<section class="section" aria-labelledby="s5-heading">
+  <div class="container about">
+    <h2 id="s5-heading" class="sr-only">{about.srHeading}</h2>
+    <div class="about__photo">
+      <Photo photo={images.about} sizes="(min-width: 1024px) 300px, (min-width: 768px) 60vw, 78vw" />
+    </div>
+    <div class="about__text">
+      {bio.value && (
+        <div class:list={['bio', { 'is-draft': bio.isDraft }]}>
+          {bio.value.map((p) => <p>{p}</p>)}
+        </div>
+      )}
+      {bg.value && (
+        <>
+          <hr class="rule" />
+          <p class:list={['background', { 'is-draft': bg.isDraft }]}>{bg.value}</p>
+        </>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__photo { width: 78%; }
+  .about__text { margin-top: 40px; }
+  .bio p { font-size: 1.1em; }
+  .bio p + p { margin-top: 16px; }
+  .rule { margin-block: 32px 14px; }
+  .background { font-size: var(--fs-small); color: var(--ink-quiet); }
+  @media (min-width: 768px) { .about__photo { width: 60%; } }
+  @media (min-width: 1024px) {
+    .about {
+      max-width: calc(880px + 2 * var(--gutter));
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .about__text { margin-top: 0; grid-column: 1; grid-row: 1; }
+    .about__photo { width: 100%; grid-column: 2; grid-row: 1; }
+  }
+</style>

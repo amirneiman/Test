@@ -1,0 +1,58 @@
+---
+/** S4 — how it works. Carries most of the price weight; step 02 is never shortened. */
+import { site } from '../../content/site';
+import Photo from '../Photo.astro';
+const { process: p, images } = site;
+---
+<section class="section section--sand" aria-labelledby="s4-heading">
+  <div class="container">
+    <h2 id="s4-heading" class="sr-only">{p.srHeading}</h2>
+    <ol class="steps" role="list">
+      {p.steps.map((s) => (
+        <li class="step">
+          <span class="step__n ltr" aria-hidden="true">{s.n}</span>
+          <h3 class="step__title"><span class="sr-only">{s.n} · </span>{s.title}</h3>
+          <p class="step__body">{s.body}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="frames">
+      <Photo photo={images.movementA} sizes="(min-width: 816px) 380px, 52vw" />
+      <Photo photo={images.movementB} sizes="(min-width: 816px) 320px, 44vw" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 52px; }
+  .step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 20px;
+    row-gap: 6px;
+    align-items: baseline;
+  }
+  .step__n {
+    grid-row: span 2;
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--terra);
+    min-width: 2.2ch;
+  }
+  .step__title { font-size: 1.5rem; }
+  .step__body { grid-column: 2; }
+  @media (min-width: 768px) {
+    .step { column-gap: 36px; }
+    .step__n { font-size: 2.75rem; }
+    .step__title { font-size: 1.75rem; }
+  }
+  .frames {
+    margin-top: var(--section);
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 14px;
+    align-items: end;
+  }
+  @media (min-width: 768px) { .frames { gap: 28px; } }
+</style>

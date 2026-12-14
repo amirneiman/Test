@@ -1,0 +1,38 @@
+---
+/**
+ * S6 — proof. Quiet: serif, air, no cards, no carousel, no stars, no avatars.
+ * Renders only real testimonials in production; illustrative samples in draft.
+ */
+import { site } from '../../content/site';
+import { resolve } from '../../lib/pending';
+const t = resolve(site.testimonials.items);
+const items = (t.value ?? []).slice(0, 3);
+---
+{items.length > 0 && (
+  <section class="section section--sand" aria-labelledby="s6-heading">
+    <div class="container">
+      <h2 id="s6-heading" class="sr-only">{site.testimonials.srHeading}</h2>
+      <div class="quotes">
+        {items.map((q) => (
+          <figure class:list={['quote', { 'is-draft': t.isDraft }]}>
+            <blockquote><p>{q.quote}</p></blockquote>
+            <figcaption>{q.attribution}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .quotes { display: grid; gap: 64px; }
+  .quote { margin: 0; }
+  blockquote { margin: 0; }
+  blockquote p {
+    font-family: var(--font-heading);
+    font-size: clamp(1.25rem, 1.12rem + 0.6vw, 1.625rem);
+    line-height: 1.55;
+  }
+  figcaption { margin-top: 14px; font-size: var(--fs-small); color: var(--ink-quiet); }
+  figcaption::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--terra); vertical-align: middle; margin-inline-end: 10px; }
+</style>

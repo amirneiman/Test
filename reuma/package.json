@@ -1,0 +1,16 @@
+{
+  "name": "reuma",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "PUBLIC_DRAFT=true astro dev",
+    "build": "astro build",
+    "build:draft": "PUBLIC_DRAFT=true astro build",
+    "preview": "astro preview",
+    "fonts": "python3 scripts/subset-fonts.py"
+  },
+  "dependencies": {
+    "astro": "^7.5.1"
+  }
+}

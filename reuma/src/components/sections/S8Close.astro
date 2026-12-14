@@ -1,0 +1,21 @@
+---
+/** S8 — permission, not a push. Both contact options live here. */
+import { site } from '../../content/site';
+import WhatsAppLink from '../WhatsAppLink.astro';
+import ContactForm from '../ContactForm.astro';
+const { close } = site;
+---
+<section class="section section--sand" aria-labelledby="s8-heading" id="contact" data-contact>
+  <div class="container">
+    <h2 id="s8-heading" class="h2 close__heading">{close.heading}</h2>
+    <p class="close__body">{close.body}</p>
+    <WhatsAppLink class="close__cta" />
+    <ContactForm />
+  </div>
+</section>
+
+<style>
+  .close__heading { font-size: clamp(2rem, 1.5rem + 2.4vw, 3.25rem); }
+  .close__body { margin-top: 20px; font-size: 1.1em; max-width: 34em; }
+  .container :global(.close__cta) { margin-top: 32px; }
+</style>

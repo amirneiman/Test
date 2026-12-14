@@ -1,0 +1,90 @@
+---
+/**
+ * Alternative to WhatsApp. Provider-agnostic POST (Formspree / Web3Forms) with a
+ * plain action/method fallback, so it still submits without JS.
+ * Success is shown inline; validation messages are in the brand voice.
+ */
+import { site } from '../content/site';
+import { isPending } from '../lib/pending';
+const { form } = site;
+const live = !isPending(form.endpoint);
+const action = live ? (form.endpoint as string) : '#';
+const f = form.fields;
+---
+<div class="contact-form">
+  <h3 class="sr-only" id="form-heading">{form.srHeading}</h3>
+  <form
+    action={action}
+    method="POST"
+    aria-labelledby="form-heading"
+    data-form
+    data-dev-alert={live ? undefined : form.devAlert}
+    data-msg-name={form.errors.nameMissing}
+    data-msg-phone={form.errors.phoneMissing}
+    data-msg-phone-invalid={form.errors.phoneInvalid}
+    data-msg-network={form.errors.network}
+    data-sending={form.sending}
+  >
+    {Object.entries(form.hiddenFields).map(([k, v]) => <input type="hidden" name={k} value={v} />)}
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+
+    <div class="field">
+      <label for="f-name">{f.name.label}</label>
+      <input id="f-name" name="name" type="text" autocomplete={f.name.autocomplete} required aria-describedby="f-name-err" />
+      <p class="err" id="f-name-err" aria-live="polite"></p>
+    </div>
+
+    <div class="field">
+      <label for="f-phone">{f.phone.label}</label>
+      <input id="f-phone" name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete={f.phone.autocomplete} required aria-describedby="f-phone-err" />
+      <p class="err" id="f-phone-err" aria-live="polite"></p>
+    </div>
+
+    <div class="field">
+      <label for="f-message">{f.message.label}</label>
+      <p class="hint" id="f-message-hint">{f.message.hint}</p>
+      <textarea id="f-message" name="message" rows="3" aria-describedby="f-message-hint"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn--quiet" data-submit>{form.submit}</button>
+    <p class="err err--form" data-form-error aria-live="polite"></p>
+    <p class="reassure">{form.reassurance}</p>
+  </form>
+
+  <div class="success" data-form-success hidden tabindex="-1" role="status">
+    <p class="success__heading">{form.success.heading}</p>
+    <p>{form.success.body}</p>
+  </div>
+</div>
+
+<style>
+  .contact-form { position: relative; margin-top: 64px; padding-top: 48px; border-top: 1px solid rgb(186 132 100 / 0.45); max-width: 480px; }
+  .field + .field { margin-top: 22px; }
+  label { display: block; font-weight: 600; margin-bottom: 6px; }
+  input, textarea {
+    width: 100%;
+    min-height: var(--tap);
+    padding: 11px 14px;
+    border: 1px solid #8c705d;  /* ≥3:1 against sand and oat — visible field edge */
+    border-radius: var(--radius);
+    background: var(--oat);
+    color: var(--ink);
+    font: inherit;
+    font-size: max(16px, 1em); /* no iOS zoom on focus */
+  }
+  input[dir='ltr'] { text-align: right; }
+  textarea { resize: vertical; min-height: 96px; }
+  input:focus-visible, textarea:focus-visible { outline: 2px solid var(--terra); outline-offset: 1px; border-color: var(--terra); }
+  [aria-invalid='true'] { border-color: var(--terra); }
+  .hint { font-size: var(--fs-small); color: var(--ink-quiet); margin: -2px 0 8px; }
+  .err { font-size: var(--fs-small); color: #8f3f24; min-height: 0; }
+  .err:not(:empty) { margin-top: 6px; }
+  .btn--quiet { margin-top: 28px; background: var(--ink); }
+  .btn--quiet:hover { background: #4a3d33; }
+  .btn--quiet[disabled] { opacity: 0.7; cursor: progress; }
+  .reassure { margin-top: 16px; font-size: var(--fs-small); color: var(--ink-quiet); }
+  /* Honeypot. Never offset with left/right: in RTL a negative offset becomes horizontal scroll. */
+  .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); opacity: 0; pointer-events: none; }
+  .success { outline: none; }
+  .success__heading { font-family: var(--font-heading); font-size: 1.75rem; margin-bottom: 8px; }
+</style>

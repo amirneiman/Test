@@ -1,0 +1,153 @@
+---
+/**
+ * One image slot.
+ * - Real photo  → <picture> with AVIF + WebP srcsets and explicit dimensions.
+ * - Pending     → designed SVG placeholder at the exact target ratio (draft only).
+ * `desktop` optionally art-directs a second crop from 1024px up (used by the hero).
+ */
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { Photo } from '../content/site';
+import { isPending, DRAFT } from '../lib/pending';
+
+interface Props {
+  photo: Photo;
+  desktop?: Photo;
+  sizes: string;
+  desktopSizes?: string;
+  eager?: boolean;
+  /** Fill the parent box (object-fit: cover) instead of keeping the ratio. */
+  fill?: boolean;
+  class?: string;
+}
+
+const { photo, desktop, sizes, desktopSizes, eager = false, fill = false, class: cls } = Astro.props;
+
+const files = import.meta.glob<ImageMetadata>('/src/assets/photos/*.{jpg,jpeg,png,webp,avif}', {
+  eager: true,
+  import: 'default',
+});
+
+function fileFor(p: Photo): ImageMetadata | undefined {
+  if (isPending(p.src)) return undefined;
+  const meta = files[`/src/assets/photos/${p.src}`];
+  if (!meta) throw new Error(`Photo "${p.src}" not found in src/assets/photos/`);
+  return meta;
+}
+
+const WIDTHS = [480, 720, 960, 1280, 1600];
+
+async function build(p: Photo, meta: ImageMetadata) {
+  const [w, h] = p.ratio;
+  // Crop to the slot ratio so dimensions are exact and CLS is zero.
+  const targetH = (width: number) => Math.round((width * h) / w);
+  const widths = WIDTHS.filter((x) => x <= meta.width);
+  if (widths.length === 0) widths.push(meta.width);
+  const fmt = async (format: 'avif' | 'webp', quality: number) => {
+    const imgs = await Promise.all(
+      widths.map((width) =>
+        getImage({ src: meta, width, height: targetH(width), format, quality, fit: 'cover' }),
+      ),
+    );
+    return imgs.map((img, i) => `${img.src} ${widths[i]}w`).join(', ');
+  };
+  const fallback = await getImage({
+    src: meta,
+    width: widths[Math.min(1, widths.length - 1)],
+    height: targetH(widths[Math.min(1, widths.length - 1)]),
+    format: 'webp',
+    quality: 70,
+    fit: 'cover',
+  });
+  return {
+    avif: await fmt('avif', 55),
+    webp: await fmt('webp', 70),
+    fallback,
+    width: widths[widths.length - 1],
+    height: targetH(widths[widths.length - 1]),
+  };
+}
+
+const mobileMeta = fileFor(photo);
+const desktopMeta = desktop ? fileFor(desktop) : undefined;
+const mobile = mobileMeta ? await build(photo, mobileMeta) : undefined;
+const wide = desktop && desktopMeta ? await build(desktop, desktopMeta) : undefined;
+
+const loading = eager ? 'eager' : 'lazy';
+const fetchpriority = eager ? 'high' : undefined;
+const DESKTOP_MQ = '(min-width: 1024px)';
+
+const placeholders = [photo, ...(desktop ? [desktop] : [])]
+  .filter((p) => isPending(p.src))
+  .map((p, i) => ({ p, which: desktop ? (i === 0 && isPending(photo.src) ? 'mobile' : 'desktop') : 'all' }));
+---
+
+{mobile ? (
+  <picture class:list={['photo', { 'photo--fill': fill }, cls]}>
+    {wide && <source media={DESKTOP_MQ} type="image/avif" srcset={wide.avif} sizes={desktopSizes ?? sizes} />}
+    {wide && <source media={DESKTOP_MQ} type="image/webp" srcset={wide.webp} sizes={desktopSizes ?? sizes} />}
+    <source type="image/avif" srcset={mobile.avif} sizes={sizes} />
+    <source type="image/webp" srcset={mobile.webp} sizes={sizes} />
+    <img
+      src={mobile.fallback.src}
+      alt={photo.alt}
+      width={mobile.width}
+      height={mobile.height}
+      loading={loading}
+      fetchpriority={fetchpriority}
+      decoding={eager ? 'sync' : 'async'}
+    />
+  </picture>
+) : DRAFT ? (
+  placeholders.map(({ p, which }) => {
+    const [w, h] = p.ratio;
+    return (
+      <div
+        class:list={['ph', `ph--${which}`, { 'photo--fill': fill }, cls]}
+        style={`--ratio: ${w} / ${h}`}
+        role="img"
+        aria-label={`${p.alt} — מקום שמור לתמונה`}
+      >
+        <svg viewBox={`0 0 ${w * 120} ${h * 120}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="100%" height="100%" fill="var(--sand)" />
+          <circle cx="50%" cy="50%" r={Math.min(w, h) * 34} fill="none" stroke="var(--clay)" stroke-width="1" opacity="0.45" />
+          <line x1="0" y1="100%" x2="100%" y2="0" stroke="var(--clay)" stroke-width="0.75" opacity="0.18" />
+        </svg>
+        <span class="ph__label">{p.slot.split(' · ')[0]} · <span class="ltr">{w}:{h}</span></span>
+      </div>
+    );
+  })
+) : null}
+
+<style>
+  .photo, .photo img { display: block; width: 100%; }
+  .photo img { height: auto; background: var(--sand); }
+  .photo--fill, .photo--fill img { height: 100%; }
+  .photo--fill img { object-fit: cover; }
+
+  .ph {
+    position: relative;
+    width: 100%;
+    aspect-ratio: var(--ratio);
+    border: 1px solid var(--clay);
+    background: var(--sand);
+    overflow: hidden;
+  }
+  .ph.photo--fill { aspect-ratio: auto; height: 100%; }
+  .ph svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ph__label {
+    position: absolute;
+    inset: 50% 0 auto;
+    translate: 0 -50%;
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: var(--fs-small);
+    letter-spacing: 0.02em;
+    color: var(--ink-quiet);
+  }
+  .ph--desktop { display: none; }
+  @media (min-width: 1024px) {
+    .ph--mobile { display: none; }
+    .ph--desktop { display: block; }
+  }
+</style>

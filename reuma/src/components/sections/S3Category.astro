@@ -1,0 +1,31 @@
+---
+/** S3 — shift the category. Price preparation starts here. */
+import { site } from '../../content/site';
+import Photo from '../Photo.astro';
+const { category: c, images } = site;
+---
+<section class="section" aria-labelledby="s3-heading" id="category">
+  <div class="container">
+    <h2 id="s3-heading" class="h2">{c.heading}</h2>
+    <p class="body">{c.body}</p>
+    <ul class="distinctions" role="list">
+      {c.distinctions.map((d) => (
+        <li><hr class="rule" /><p>{d}</p></li>
+      ))}
+    </ul>
+    <div class="touch">
+      <Photo photo={images.touch} sizes="(min-width: 816px) 480px, calc(100vw - 40px)" />
+    </div>
+  </div>
+</section>
+<div id="after-category" aria-hidden="true"></div>
+
+<style>
+  .body { margin-top: 24px; font-size: 1.1em; }
+  .distinctions { list-style: none; margin: 56px 0 0; padding: 0; display: grid; gap: 36px; }
+  .distinctions .rule { margin-bottom: 16px; }
+  .touch { margin-top: var(--section); }
+  @media (min-width: 768px) {
+    .touch { width: 66%; margin-inline-start: auto; }
+  }
+</style>

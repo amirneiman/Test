@@ -3,20 +3,45 @@
  * No libraries. Budget < 15 KB.
  */
 
-/* Draft: inert links/forms explain themselves instead of failing silently. */
+/* Draft: inert links/forms explain themselves in an in-page notice (alert() is
+   blocked in sandboxed previews and some webviews). Only ever triggered in draft mode. */
+let toastTimer: number | undefined;
+function devNotice(msg: string) {
+  let t = document.getElementById('dev-notice');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'dev-notice';
+    t.setAttribute('role', 'status');
+    t.style.cssText =
+      'position:fixed;inset-inline:12px;top:12px;z-index:70;max-width:440px;margin-inline:auto;' +
+      'padding:14px 16px;background:#fffdf8;border:1px dashed var(--clay);color:var(--ink);' +
+      'font:15px/1.5 var(--font-body);box-shadow:0 6px 24px rgb(46 38 32/.14)';
+    document.body.append(t);
+  }
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => (t!.hidden = true), 4500);
+}
+
 document.addEventListener('click', (e) => {
   const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-dev-alert]');
   if (!a) return;
   e.preventDefault();
-  alert(a.dataset.devAlert);
+  devNotice(a.dataset.devAlert!);
 });
+
+const store = {
+  get: (k: string) => { try { return sessionStorage.getItem(k); } catch { return null; } },
+  set: (k: string, v: string) => { try { sessionStorage.setItem(k, v); } catch { /* unavailable */ } },
+};
 
 const badge = document.querySelector<HTMLElement>('[data-draft-badge]');
 if (badge) {
-  if (sessionStorage.getItem('draft-badge') === 'off') badge.hidden = true;
+  if (store.get('draft-badge') === 'off') badge.hidden = true;
   badge.querySelector('[data-draft-dismiss]')?.addEventListener('click', () => {
     badge.hidden = true;
-    sessionStorage.setItem('draft-badge', 'off');
+    store.set('draft-badge', 'off');
   });
 }
 
@@ -111,7 +136,7 @@ if (form) {
     formErr.textContent = '';
     const bad = check();
     if (bad) { bad.focus(); return; }
-    if (d.devAlert) { alert(d.devAlert); done(); return; }
+    if (d.devAlert) { devNotice(d.devAlert); done(); return; }
 
     const label = submit.textContent;
     submit.disabled = true;

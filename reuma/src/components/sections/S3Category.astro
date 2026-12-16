@@ -1,31 +1,57 @@
 ---
-/** S3 — shift the category. Price preparation starts here. */
+/** S3 — shift the category. Terra headline block, the laughing photo, three distinction blocks. */
 import { site } from '../../content/site';
 import Photo from '../Photo.astro';
+import Shape from '../Shape.astro';
 const { category: c, images } = site;
+const grounds = ['t-sand', 't-olive', 't-moss'];
 ---
-<section class="section" aria-labelledby="s3-heading" id="category">
-  <div class="container">
-    <h2 id="s3-heading" class="h2">{c.heading}</h2>
-    <p class="body">{c.body}</p>
-    <ul class="distinctions" role="list">
-      {c.distinctions.map((d) => (
-        <li><hr class="rule" /><p>{d}</p></li>
-      ))}
-    </ul>
-    <div class="touch">
-      <Photo photo={images.touch} sizes="(min-width: 816px) 480px, calc(100vw - 40px)" />
+<section class="bento-sec" aria-labelledby="s3-heading" id="category">
+  <div class="bento cat">
+    <div class="tile t-terra c-head">
+      <Shape kind="arches" class="c-shape" color="rgb(247 243 235 / 0.18)" />
+      <h2 id="s3-heading" class="display c-heading">{c.heading}</h2>
     </div>
+    <div class="tile tile--photo c-pic">
+      <Photo photo={images.touch} sizes="(min-width: 1024px) 41vw, 100vw" fill />
+    </div>
+    <div class="tile t-sand c-body">
+      <p>{c.body}</p>
+    </div>
+    {c.distinctions.map((d, i) => (
+      <div class={`tile ${grounds[i]} tile--end c-d c-d${i + 1}`}>
+        <span class="c-n ltr display" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <p class:list={{ 'c-last': i === 2 }}>{d}</p>
+      </div>
+    ))}
   </div>
 </section>
 <div id="after-category" aria-hidden="true"></div>
 
 <style>
-  .body { margin-top: 24px; font-size: 1.1em; }
-  .distinctions { list-style: none; margin: 56px 0 0; padding: 0; display: grid; gap: 36px; }
-  .distinctions .rule { margin-bottom: 16px; }
-  .touch { margin-top: var(--section); }
-  @media (min-width: 768px) {
-    .touch { width: 66%; margin-inline-start: auto; }
+  .c-head { min-height: 320px; justify-content: flex-end; }
+  .cat :global(.c-shape) { position: absolute; top: 24px; inset-inline-end: 24px; width: 90px; }
+  .c-heading { position: relative; font-size: clamp(2.5rem, 1.4rem + 4.6vw, 6rem); line-height: 0.95; }
+  .c-pic { aspect-ratio: 4 / 5; }
+  .c-body p { font-family: var(--font-display); font-size: clamp(1.375rem, 1.1rem + 1.1vw, 2.125rem); line-height: 1.25; }
+  .c-d { min-height: 220px; gap: 14px; justify-content: space-between; }
+  .c-n { font-size: 3rem; line-height: 0.8; opacity: 0.9; }
+  .c-d p { font-size: 1.125rem; }
+  .c-last { font-family: var(--font-display); font-size: 1.5rem !important; line-height: 1.2; color: var(--citron); }
+
+  @media (min-width: 1024px) {
+    .cat {
+      grid-template-areas:
+        'head head head head head head head pic pic pic pic pic'
+        'body body body body body body body pic pic pic pic pic'
+        'd1 d1 d1 d1 d2 d2 d2 d2 d3 d3 d3 d3';
+    }
+    .c-head { grid-area: head; min-height: 420px; }
+    .cat :global(.c-shape) { width: 120px; }
+    .c-pic { grid-area: pic; aspect-ratio: auto; }
+    .c-body { grid-area: body; justify-content: center; }
+    .c-d1 { grid-area: d1; } .c-d2 { grid-area: d2; } .c-d3 { grid-area: d3; }
+    .c-d { min-height: 280px; }
+    .c-n { font-size: 4.5rem; }
   }
 </style>

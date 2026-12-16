@@ -5,6 +5,7 @@ import { DRAFT, assertNothingPending, isPending } from '../lib/pending';
 import S1Hero from '../components/sections/S1Hero.astro';
 import S2Recognition from '../components/sections/S2Recognition.astro';
 import S3Category from '../components/sections/S3Category.astro';
+import SPillars from '../components/sections/SPillars.astro';
 import S4Process from '../components/sections/S4Process.astro';
 import S5About from '../components/sections/S5About.astro';
 import S6Testimonials from '../components/sections/S6Testimonials.astro';
@@ -46,6 +47,7 @@ const domain = isPending(meta.domain) ? undefined : (meta.domain as string).repl
     <main id="main">
       <S2Recognition />
       <S3Category />
+      <SPillars />
       <S4Process />
       <S5About />
       <S6Testimonials />

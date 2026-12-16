@@ -156,3 +156,55 @@ a { color: inherit; }
   pointer-events: none;
 }
 .section--sand .is-draft::after { background: var(--sand); }
+
+/* ---------------------------------------------------------------- bento
+   The page is a mosaic of rounded tiles on oat: solid brand-colour blocks,
+   shapes and photos. Every section is one .bento grid. */
+:root { --gap: 8px; --r-tile: 18px; --pad: 22px; }
+@media (min-width: 768px) { :root { --gap: 10px; --r-tile: 22px; --pad: 32px; } }
+@media (min-width: 1024px) { :root { --gap: 12px; --r-tile: 26px; --pad: clamp(32px, 2.8vw, 48px); } }
+
+.bento-sec { padding: 0 var(--gap) var(--gap); }
+.bento {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.bento > * { grid-column: 1 / -1; min-width: 0; }
+.bento > .half { grid-column: auto; }
+@media (min-width: 1024px) {
+  .bento { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}
+
+.tile {
+  position: relative;
+  border-radius: var(--r-tile);
+  overflow: hidden;
+  padding: var(--pad);
+  display: flex;
+  flex-direction: column;
+}
+.tile--photo { padding: 0; background: var(--sand); }
+.tile--photo > .photo, .tile--photo > .ph { position: absolute; inset: 0; height: 100%; }
+.tile--center { align-items: center; justify-content: center; text-align: center; }
+.tile--end { justify-content: flex-end; }
+
+/* Grounds. Terra (4.3:1 with oat) only carries large display type; olive carries oat text at any size (4.7:1). */
+.t-moss { background: var(--moss); color: var(--oat); }
+.t-olive { background: var(--olive); color: var(--oat); }
+.t-terra { background: var(--terra); color: var(--oat); }
+.t-citron { background: var(--citron); color: var(--moss-deep); }
+.t-sand { background: var(--sand); color: var(--ink); }
+.t-earth { background: var(--earth); color: var(--sand); }
+
+.t-moss .btn, .t-olive .btn, .t-earth .btn { background: var(--citron); color: var(--moss-deep); }
+.t-moss .btn:hover, .t-olive .btn:hover, .t-earth .btn:hover { background: #d6d36e; }
+.t-moss :focus-visible, .t-olive :focus-visible, .t-terra :focus-visible, .t-earth :focus-visible { outline-color: var(--citron); }
+.t-moss .is-draft::after { background: var(--moss); }
+.t-olive .is-draft::after { background: var(--olive); color: var(--oat); }
+.t-terra .is-draft::after { background: var(--terra); color: var(--oat); }
+.t-citron .is-draft::after { background: var(--citron); color: var(--moss-deep); }
+.t-sand .is-draft::after { background: var(--sand); }
+.t-moss .is-draft, .t-olive .is-draft, .t-terra .is-draft { outline-color: rgb(247 243 235 / 0.6); }
+
+.display { font-family: var(--font-display); line-height: 0.98; letter-spacing: -0.025em; }

@@ -1,0 +1,60 @@
+---
+/** Pillars — the brand book's four doors. Each is a photo block over a colour block. */
+import { site } from '../../content/site';
+import { resolve } from '../../lib/pending';
+import Photo from '../Photo.astro';
+import Shape from '../Shape.astro';
+const { pillars, images } = site;
+const grounds = ['t-citron', 't-moss', 't-olive', 't-sand'];
+---
+<section class="bento-sec" aria-labelledby="pil-heading">
+  <div class="bento pil">
+    <div class="tile t-moss p-head">
+      <h2 id="pil-heading" class="display p-heading">
+        {pillars.heading}
+        <span class="p-sub">{pillars.sub}</span>
+      </h2>
+      <Shape kind="pebble" class="p-shape" color="var(--citron)" />
+    </div>
+    <ul class="p-list" role="list">
+      {pillars.items.map((item, i) => {
+        const body = resolve(item.body);
+        return (
+          <li class="p-item">
+            <div class="tile tile--photo p-pic">
+              <Photo photo={images[item.image]} sizes="(min-width: 1024px) 24vw, 50vw" fill />
+            </div>
+            <div class={`tile ${grounds[i]} p-label`}>
+              <h3 class="display p-title">{item.title}<span aria-hidden="true">.</span></h3>
+              {body.value && (
+                <p class:list={['p-body', { 'is-draft': body.isDraft }]}>{body.value}</p>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .p-head { gap: 32px; }
+  .p-heading { font-size: clamp(2.25rem, 1.4rem + 3.4vw, 5rem); line-height: 1; max-width: 16ch; }
+  .p-sub { display: block; margin-top: 0.35em; color: var(--citron); font-size: 0.6em; line-height: 1.1; }
+  .pil :global(.p-shape) { width: 84px; align-self: flex-end; }
+
+  .p-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .p-item { display: grid; gap: var(--gap); grid-template-rows: auto 1fr; }
+  .p-pic { aspect-ratio: 4 / 5; }
+  .p-label { padding: 18px; min-height: 170px; }
+  .p-title { font-size: clamp(2rem, 1.3rem + 3vw, 4rem); line-height: 1; }
+  .p-body { margin-top: 10px; font-size: var(--fs-small); line-height: 1.5; }
+
+  @media (min-width: 1024px) {
+    .p-head { flex-direction: row; justify-content: space-between; align-items: flex-end; }
+    .pil :global(.p-shape) { width: 140px; flex: none; }
+    .p-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .p-label { padding: var(--pad); min-height: 230px; }
+    .p-body { font-size: var(--fs-body); }
+  }
+</style>

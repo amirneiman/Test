@@ -1,20 +1,32 @@
 ---
 import { site } from '../content/site';
 import { resolve } from '../lib/pending';
-import Wordmark from './Wordmark.astro';
 const loc = resolve(site.location);
 ---
-<footer class="footer">
-  <div class="container footer__inner">
-    <Wordmark />
-    {loc.value && <p class:list={['footer__loc', { 'is-draft': loc.isDraft }]}>{loc.value}</p>}
-    <p class="footer__copy">© <span class="ltr">{site.footer.year}</span> {site.brand.wordmark}</p>
+<footer class="bento-sec footer">
+  <div class="tile t-olive f-tile">
+    <div class="footer__meta">
+      {loc.value && <p class:list={['footer__loc', { 'is-draft': loc.isDraft }]}>{loc.value}</p>}
+      <p class="footer__copy">© <span class="ltr">{site.footer.year}</span> {site.brand.wordmark}</p>
+    </div>
+    <p class="footer__mark" aria-hidden="true" data-mark={`${site.brand.wordmark}.`}></p>
   </div>
 </footer>
 <style>
-  .footer { padding-block: 56px calc(56px + 60px); }
-  @media (min-width: 1024px) { .footer { padding-bottom: 56px; } }
-  .footer__inner { display: grid; gap: 10px; justify-items: start; }
-  .footer__loc, .footer__copy { font-size: var(--fs-small); color: var(--ink-quiet); }
-  .footer__loc.is-draft { margin-top: 12px; }
+  .footer { padding-bottom: calc(var(--gap) + 68px); }
+  @media (min-width: 1024px) { .footer { padding-bottom: var(--gap); } }
+  .f-tile { padding-bottom: 0; }
+  .footer__meta { display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: var(--fs-small); }
+  .footer__mark {
+    font-family: var(--font-display);
+    font-size: 29vw;
+    line-height: 0.78;
+    letter-spacing: -0.05em;
+    color: var(--sand);
+    margin-top: 28px;
+    margin-bottom: -0.07em;
+    white-space: nowrap;
+  }
+  /* Decorative: generated content keeps it out of the text and contrast tree. */
+  .footer__mark::before { content: attr(data-mark); }
 </style>

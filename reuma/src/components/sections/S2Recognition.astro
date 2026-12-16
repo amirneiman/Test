@@ -1,105 +1,55 @@
 ---
-/**
- * S2 — make her feel known. The four sentences are posters, not a list:
- * huge Anomalia, alternating sides and colours, the orange-on-ash photo
- * standing in an arch between them.
- */
+/** S2 — make her feel known. Each sentence is its own colour block; the orange stands between them. */
 import { site } from '../../content/site';
 import Photo from '../Photo.astro';
+import Shape from '../Shape.astro';
 const { recognition: r, images } = site;
+const grounds = ['t-sand', 't-terra', 't-moss', 't-olive'];
 ---
-<section class="rec section" aria-labelledby="s2-heading">
-  <div class="wide">
-    <h2 id="s2-heading" class="rec__lead">{r.lead}</h2>
-
-    <div class="rec__grid">
-      <div class="rec__said">
-        {r.sentences.map((s, i) => <p class={`said said--${i + 1}`}>{s}</p>)}
-      </div>
-      <div class="rec__arch">
-        <Photo photo={images.texture} sizes="(min-width: 1024px) 380px, 62vw" fill />
-      </div>
+<section class="bento-sec" aria-labelledby="s2-heading">
+  <div class="bento rec">
+    <div class="tile t-citron r-lead">
+      <Shape kind="pebble" class="r-lead__shape" color="var(--terra)" />
+      <h2 id="s2-heading" class="r-lead__text">{r.lead}</h2>
     </div>
-
-    <div class="rec__close">
-      <span class="rec__pebble" aria-hidden="true"></span>
-      <div>
-        {r.close.map((line, i) => <p class={i === 1 ? 'rec__answer' : 'rec__note'}>{line}</p>)}
+    {r.sentences.map((s, i) => (
+      <div class={`tile ${grounds[i]} tile--end r-s r-s${i + 1}`}>
+        <p class="display r-said">{s}</p>
       </div>
+    ))}
+    <div class="tile tile--photo r-pic">
+      <Photo photo={images.texture} sizes="(min-width: 1024px) 34vw, 100vw" fill />
+    </div>
+    <div class="tile t-sand r-close">
+      <p class="r-note">{r.close[0]}</p>
+      <p class="display r-answer">{r.close[1]}</p>
     </div>
   </div>
 </section>
 
 <style>
-  .rec { background: var(--oat); overflow: hidden; }
-  .rec__lead {
-    font-family: var(--font-body);
-    font-size: var(--fs-lead);
-    line-height: 1.4;
-    font-weight: 400;
-    color: var(--ink-quiet);
-    max-width: 22ch;
-  }
-
-  .rec__grid { position: relative; margin-top: 40px; }
-  .rec__said { position: relative; z-index: 1; }
-  .said {
-    font-family: var(--font-display);
-    font-size: var(--fs-said);
-    line-height: 1.08;
-    letter-spacing: -0.015em;
-    padding-block: 0.32em;
-  }
-  .said--1 { color: var(--earth); }
-  .said--2 { color: var(--terra); text-align: end; }
-  .said--3 { color: var(--moss); }
-  .said--4 { color: var(--olive); text-align: end; }
-
-  .rec__arch {
-    width: 62vw;
-    max-width: 320px;
-    aspect-ratio: 4 / 5;
-    border-radius: var(--arch);
-    overflow: hidden;
-    margin: 32px auto 0;
-  }
-
-  .rec__close {
-    margin-top: 64px;
-    display: flex;
-    gap: 20px;
-    align-items: flex-start;
-    max-width: 40rem;
-  }
-  .rec__pebble {
-    flex: none;
-    width: 28px;
-    height: 32px;
-    margin-top: 8px;
-    background: var(--terra);
-    border-radius: var(--pebble);
-  }
-  .rec__note { color: var(--ink-quiet); }
-  .rec__answer {
-    margin-top: 10px;
-    font-family: var(--font-display);
-    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
-    line-height: 1.2;
-  }
+  .r-lead { gap: 28px; }
+  .rec :global(.r-lead__shape) { width: 52px; }
+  .r-lead__text { font-family: var(--font-display); font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem); line-height: 1.15; max-width: 16ch; }
+  .r-s { min-height: 190px; }
+  .r-said { font-size: clamp(2rem, 1.2rem + 3.6vw, 3.75rem); }
+  .r-pic { aspect-ratio: 1; }
+  .r-note { color: var(--ink-quiet); }
+  .r-answer { margin-top: 12px; font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.5rem); line-height: 1.12; }
 
   @media (min-width: 1024px) {
-    .rec__grid {
-      display: grid;
-      grid-template-columns: 1fr 380px;
-      align-items: center;
-      gap: 48px;
-      margin-top: 56px;
+    .rec {
+      grid-template-areas:
+        'lead lead lead lead s1 s1 s1 s1 s1 s1 s1 s1'
+        's2 s2 s2 s2 s2 s2 s2 s2 pic pic pic pic'
+        's3 s3 s3 s3 s3 s3 s3 s3 pic pic pic pic'
+        'close close close close close s4 s4 s4 s4 s4 s4 s4';
     }
-    .said { padding-block: 0.2em; font-size: min(var(--fs-said), 4.1vw); text-wrap: balance; }
-    .said--2 { text-align: start; padding-inline-start: 10%; }
-    .said--3 { padding-inline-start: 3%; }
-    .said--4 { text-align: start; padding-inline-start: 15%; }
-    .rec__arch { width: 100%; max-width: none; margin: 0; }
-    .rec__close { margin-top: 96px; margin-inline-start: 18%; }
+    .r-lead { grid-area: lead; justify-content: space-between; }
+    .r-s1 { grid-area: s1; } .r-s2 { grid-area: s2; } .r-s3 { grid-area: s3; } .r-s4 { grid-area: s4; }
+    .r-s { min-height: 260px; }
+    .r-said { font-size: min(4.2vw, 4.5rem); }
+    .r-pic { grid-area: pic; aspect-ratio: auto; }
+    .r-close { grid-area: close; justify-content: flex-end; }
   }
 </style>

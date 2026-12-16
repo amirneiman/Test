@@ -1,148 +1,115 @@
 ---
 /**
- * S1 — recognition, not impressiveness.
- * Moss ground, the touch photo inside the brand pebble, a huge ghost "לחזור."
- * behind it and the round stamp riding its edge.
+ * S1 — recognition, not impressiveness. Bento: headline block in moss, the touch
+ * photo tall beside it, and a row of brand blocks (wordmark, pebble, a second photo).
  */
 import { site } from '../../content/site';
 import Photo from '../Photo.astro';
 import WhatsAppLink from '../WhatsAppLink.astro';
 import Wordmark from '../Wordmark.astro';
 import Badge from '../Badge.astro';
-const { hero, images } = site;
+const { hero, images, marquee } = site;
+const band = [...marquee, ...marquee, ...marquee];
 ---
-<div class="hero-wrap on-dark">
-  <header class="topbar wide">
-    <Wordmark class="topbar__mark" />
-    <a class="topbar__link" href="#contact">בואי נדבר</a>
-  </header>
-
-  <section class="hero wide" aria-labelledby="hero-heading">
-    <p class="mega hero__ghost" aria-hidden="true">לחזור.</p>
-
-    <div class="hero__media">
-      <div class="hero__pebble">
-        <Photo
-          photo={images.hero}
-          sizes="(min-width: 1024px) min(40vw, 560px), 82vw"
-          eager
-          fill
-        />
+<div class="bento-sec hero-sec">
+  <section class="bento hero" aria-labelledby="hero-heading">
+    <div class="tile t-moss h-head">
+      <div class="h-top">
+        <Wordmark class="h-mark" />
+        <a class="h-link" href="#contact">בואי נדבר</a>
       </div>
-      <Badge class="hero__badge" dot="terra" ink="var(--citron)" />
+      <h1 id="hero-heading" class="h-heading display">
+        {hero.heading.map((line) => <span class="h-line">{line}</span>)}
+      </h1>
+      <div class="h-foot">
+        <p class="h-sub">{hero.sub}</p>
+        <WhatsAppLink label={hero.cta} />
+      </div>
     </div>
 
-    <div class="hero__text">
-      <h1 id="hero-heading" class="hero__heading">
-        {hero.heading.map((line) => <span class="hero__line">{line}</span>)}
-      </h1>
-      <p class="hero__sub">{hero.sub}</p>
-      <WhatsAppLink label={hero.cta} class="hero__cta" />
+    <div class="tile tile--photo h-photo">
+      <Photo photo={images.hero} sizes="(min-width: 1024px) 41vw, 100vw" eager fill />
+    </div>
+
+    <div class="tile t-sand tile--center h-logo half">
+      <span class="h-logo__mark display" aria-hidden="true">ראומה.</span>
+    </div>
+
+    <div class="tile t-terra tile--center h-badge half">
+      <Badge class="h-badge__svg" dot="citron" ink="var(--oat)" />
+    </div>
+
+    <div class="tile tile--photo h-pic2">
+      <Photo photo={images.laugh} sizes="(min-width: 1024px) 18vw, 100vw" fill />
+    </div>
+
+    <div class="tile t-citron h-band" aria-hidden="true">
+      <div class="band__track">
+        {[0, 1].map(() => (
+          <span class="band__run">
+            {band.map((t) => <span class="band__item">{t}<span class="band__dot"></span></span>)}
+          </span>
+        ))}
+      </div>
     </div>
   </section>
 </div>
 
 <style>
-  .hero-wrap {
-    background: var(--moss);
-    color: var(--oat);
-    overflow: hidden;
-    position: relative;
-  }
+  .hero-sec { padding-top: var(--gap); }
 
-  .topbar {
-    height: 72px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: relative;
-    z-index: 2;
+  .h-head { min-height: 72svh; justify-content: space-between; gap: 40px; }
+  .h-top { display: flex; align-items: center; justify-content: space-between; }
+  .h-top :global(.h-mark) { color: var(--citron); font-size: 2rem; }
+  .h-link {
+    font-weight: 600; font-size: var(--fs-small); letter-spacing: 0.04em; text-decoration: none;
+    padding: 10px 20px; border: 1px solid rgb(247 243 235 / 0.5); border-radius: 999px; line-height: 1.2;
   }
-  .topbar :global(.topbar__mark) { color: var(--citron); font-size: 2rem; }
-  .topbar__link {
-    font-weight: 600;
-    font-size: var(--fs-small);
-    letter-spacing: 0.04em;
-    text-decoration: none;
-    padding: 12px 0;
-    border-bottom: 1px solid rgb(247 243 235 / 0.4);
-    line-height: 1;
-  }
-  .topbar__link:hover { border-color: var(--citron); color: var(--citron); }
+  .h-link:hover { border-color: var(--citron); color: var(--citron); }
+  .h-heading { font-size: clamp(2.5rem, 10.4vw, 8.75rem); line-height: 0.92; letter-spacing: -0.035em; }
+  .h-line { display: block; }
+  .h-line:nth-child(2) { color: var(--citron); }
+  .h-sub { font-family: var(--font-display); font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem); line-height: 1.15; margin-bottom: 22px; }
 
-  .hero {
-    position: relative;
-    display: grid;
-    padding-bottom: 56px;
-  }
+  .h-photo { aspect-ratio: 4 / 5; }
+  .h-logo, .h-badge { aspect-ratio: 1; padding: 18px; }
+  .h-logo__mark { font-size: clamp(2.5rem, 11vw, 5rem); color: var(--earth); }
+  .h-badge :global(.h-badge__svg) { width: 78%; }
+  .h-pic2 { aspect-ratio: 3 / 2; }
 
-  /* Ghost word — olive on moss, sits behind the photo */
-  .hero__ghost {
-    position: absolute;
-    top: 6px;
-    inset-inline-start: calc(-0.04em);
-    color: var(--olive);
-    opacity: 0.55;
-    z-index: 0;
+  .h-band { padding: 18px 0; }
+  .band__track { display: flex; width: max-content; animation: band 60s linear infinite; }
+  .band__run { display: flex; flex: none; }
+  .band__item {
+    display: inline-flex; align-items: center; gap: 0.5em; padding-inline-end: 0.5em;
+    font-family: var(--font-display); font-size: clamp(2rem, 1.4rem + 2.6vw, 3.75rem); line-height: 1; white-space: nowrap;
   }
+  .band__dot { width: 0.32em; height: 0.36em; border-radius: var(--pebble); background: var(--terra); }
+  @keyframes band { to { transform: translateX(50%); } }
+  @media (prefers-reduced-motion: reduce) { .band__track { animation: none; } }
 
-  .hero__media {
-    position: relative;
-    z-index: 1;
-    width: min(82vw, 420px);
-    margin-top: clamp(44px, 14vw, 72px);
-    margin-inline-start: auto; /* RTL: pushes the pebble to the left edge */
-  }
-  .hero__pebble {
-    aspect-ratio: 4 / 5;
-    border-radius: var(--pebble);
-    overflow: hidden;
-    background: var(--moss-deep);
-  }
-  .hero__media :global(.hero__badge) {
-    position: absolute;
-    width: clamp(108px, 30vw, 150px);
-    bottom: -28px;
-    inset-inline-start: -34px; /* RTL: right side, overlapping into the text area */
-  }
-
-  .hero__text { position: relative; z-index: 1; margin-top: 44px; }
-  .hero__heading { font-size: var(--fs-hero); line-height: 1.02; }
-  .hero__line { display: block; }
-  .hero__line:nth-child(2) { color: var(--citron); }
-  .hero__sub {
-    margin-top: 20px;
-    font-size: var(--fs-lead);
-    color: rgb(247 243 235 / 0.85);
-  }
-  .hero__text :global(.hero__cta) { margin-top: 32px; }
-
-  @media (min-width: 768px) {
-    .hero__media { width: min(56vw, 480px); }
-  }
-
-  /* Desktop: type on the right, pebble on the left; ghost word across the back. */
   @media (min-width: 1024px) {
-    .topbar { height: 96px; }
     .hero {
-      grid-template-columns: 1.3fr 1fr;
-      grid-template-areas: 'text media'; /* RTL: first column is on the right */
-      align-items: center;
-      column-gap: clamp(40px, 5vw, 96px);
-      min-height: min(calc(100svh - 96px), 860px);
-      padding-bottom: 72px;
+      grid-template-rows: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+      grid-template-areas:
+        'head head head head head head head photo photo photo photo photo'
+        'logo logo logo badge badge pic2 pic2 photo photo photo photo photo'
+        'band band band band band band band band band band band band';
+      height: calc(100svh - var(--gap));
+      min-height: 720px;
+      max-height: 1040px;
+      grid-template-rows: minmax(0, 1.6fr) minmax(0, 1fr) auto;
     }
-    .hero__ghost {
-      top: auto;
-      bottom: -0.12em;
-      inset-inline-start: auto;
-      inset-inline-end: -0.06em;
-    }
-    .hero__media { grid-area: media; width: min(40vw, 540px); margin: 0; justify-self: center; }
-    .hero__media :global(.hero__badge) { width: 168px; bottom: 6%; inset-inline-start: -84px; }
-    .hero__text { grid-area: text; margin: 0; padding-bottom: 6vh; }
-    .hero__sub { margin-top: 28px; }
-    .hero__heading { font-size: min(var(--fs-hero), 6.4vw); }
-    .hero__line { white-space: nowrap; }
+    .h-head { grid-area: head; min-height: 0; gap: 16px; }
+    .h-heading { font-size: min(7.4vw, 9rem); }
+    .h-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+    .h-sub { margin: 0; }
+    .h-photo { grid-area: photo; aspect-ratio: auto; }
+    .h-logo { grid-area: logo; aspect-ratio: auto; }
+    .h-logo__mark { font-size: min(6vw, 6.5rem); }
+    .h-badge { grid-area: badge; aspect-ratio: auto; }
+    .h-badge :global(.h-badge__svg) { width: min(86%, 190px); }
+    .h-pic2 { grid-area: pic2; aspect-ratio: auto; }
+    .h-band { grid-area: band; }
   }
 </style>

@@ -146,6 +146,12 @@ export const site = {
       ratio: [4, 5],
       slot: 'ראומה · 4:5',
     },
+    laugh: {
+      src: 'laugh-bench.jpg',
+      alt: 'ראומה צוחקת בשיחה על ספסל בגינה',
+      ratio: [3, 2],
+      slot: 'שיחה · 3:2',
+    },
     space: {
       src: 'anemones.jpg',
       alt: 'שדה כלניות אדומות',
@@ -208,8 +214,48 @@ export const site = {
     ],
   },
 
+  /* Pillars — the four doors from the brand book */
+  pillars: {
+    heading: 'הגוף והתנועה הם שער הכניסה, לא היעד.',
+    sub: 'היעד הוא נוכחות, שמחה, בחירה, חופש.',
+    items: [
+      {
+        title: 'תנועה',
+        image: 'pillarMovement',
+        body: pending('Pillar line — תנועה (one sentence, her voice)', {
+          draft: 'מתחילות לזוז בקצב שלך, עד שהגוף מרגיש שוב כמו בית.',
+        }),
+      },
+      {
+        title: 'מגע',
+        image: 'pillarTouch',
+        body: pending('Pillar line — מגע (one sentence, her voice)', {
+          draft: 'יד על הכתף, על הגב. לפעמים זה מה שמזכיר לגוף שהוא כאן.',
+        }),
+      },
+      {
+        title: 'תזונה',
+        image: 'pillarFood',
+        body: pending('Pillar line — תזונה (one sentence, her voice)', {
+          draft: 'בלי דיאטות ובלי ספירה. אוכל שמחזיק אותך, לא שופט אותך.',
+        }),
+      },
+      {
+        title: 'חיים',
+        image: 'pillarLife',
+        body: pending('Pillar line — חיים (one sentence, her voice)', {
+          draft: 'כל זה לא קורה רק בחדר. זה קורה בשבוע שלך, בשמחה, בבחירה.',
+        }),
+      },
+    ] as const,
+  },
+
+  /** Decorative band of brand taglines (aria-hidden). */
+  marquee: ['לחזור לגוף.', 'לחזור לעצמך.', 'לחזור.'],
+
   /* S4 */
   process: {
+    eyebrow: 'הדרך חזרה',
     /** Screen-reader heading only; the brief gives S4 no visible heading. */
     srHeading: 'איך זה עובד',
     steps: [
@@ -227,12 +273,16 @@ export const site = {
   /* S5 */
   about: {
     srHeading: 'קצת עליי',
-    bio: pending<string[]>('Reuma first-person bio, 3–4 sentences', {
-      draft: [
-        'אני ראומה. הרבה שנים אני עובדת עם אנשים דרך הגוף, ולאט הבנתי שמה שמביא אותם אליי הוא כמעט אף פעם לא הגוף עצמו.',
-        'אני מקשיבה לפני שאני מציעה משהו, ואני נשארת גם כשקשה. אפשר להתחיל שוב מכל מקום, בקצב שלך, בלי להתבייש במה שהיה.',
-      ],
-    }),
+    /** The manifesto from the verbal identity doc — approved brand text, in her voice. */
+    manifesto: [
+      'יש רגע שבו מפסיקים לסמוך על הגוף.',
+      'הוא כמעט אף פעם לא מגיע בבת אחת. הוא מצטבר — מפציעה, מלידה, מתקופה שלא נגמרה, ממשהו שניסינו ולא החזיק. ואז נשאר משפט אחד:',
+      'אני כבר לא כזאת.',
+      'אני לא חושבת שאיבדת כושר. אני חושבת שאיבדת אמון.',
+      'העבודה שלי מתחילה בגוף כי שם הכי קל להרגיש שוב — והיא לא נגמרת בו. היא לא על להשתנות. היא על לחזור. לא לגרסה טובה יותר שלך; לזו שתמיד הייתה שם.',
+      'הדרך הזאת לא ישרה. יש בה שבועות שקטים, נסיגות, ותקופות שנעלמות. זה לא כישלון בדרך — זו הדרך.',
+      'ואפשר תמיד לחזור.',
+    ],
     /** One quiet line at the end — not a certifications list. */
     background: pending('One quiet line on training and experience (not a list)', {
       draft: 'רקע בהדרכת כושר אישית, בתנועה ובפסיכותרפיה אקזיסטנציאלית.',

@@ -5,12 +5,15 @@ import { resolve } from '../../lib/pending';
 import Photo from '../Photo.astro';
 const { faq, images } = site;
 ---
-<section class="section" aria-labelledby="s7-heading">
-  <div class="container">
-    <h2 id="s7-heading" class="sr-only">{faq.srHeading}</h2>
-    <div class="space">
-      <Photo photo={images.space} sizes="(min-width: 816px) 720px, calc(100vw - 40px)" />
+<section class="bento-sec" aria-labelledby="s7-heading">
+  <div class="bento faqb">
+    <div class="tile t-olive f-head">
+      <h2 id="s7-heading" class="display faq__heading">{faq.srHeading}<span aria-hidden="true">?</span></h2>
     </div>
+    <div class="tile tile--photo f-pic">
+      <Photo photo={images.space} sizes="(min-width: 1024px) 33vw, 100vw" fill />
+    </div>
+    <div class="tile t-sand f-acc">
     <div class="faq" data-accordion>
       {faq.items.map((item, i) => {
         const a = resolve(item.a);
@@ -31,33 +34,48 @@ const { faq, images } = site;
         );
       })}
     </div>
+    </div>
   </div>
 </section>
 
 <style>
-  .space { margin-bottom: 56px; }
-  .faq { border-top: 1px solid rgb(186 132 100 / 0.45); }
-  .faq__item { border-bottom: 1px solid rgb(186 132 100 / 0.45); }
+  .f-head { min-height: 200px; justify-content: flex-end; }
+  .faq__heading { font-size: clamp(2.5rem, 1.5rem + 4vw, 5.5rem); line-height: 0.95; }
+  .f-pic { aspect-ratio: 3 / 2; }
+  .f-acc { padding-block: 8px; }
+  @media (min-width: 1024px) {
+    .faqb {
+      grid-template-areas:
+        'head head head head acc acc acc acc acc acc acc acc'
+        'pic pic pic pic acc acc acc acc acc acc acc acc';
+      grid-template-rows: 1fr 1fr;
+    }
+    .f-head { grid-area: head; }
+    .f-pic { grid-area: pic; aspect-ratio: auto; min-height: 280px; }
+    .f-acc { grid-area: acc; justify-content: center; }
+  }
+  .faq { }
+  .faq__item + .faq__item { border-top: 1px solid rgb(46 38 32 / 0.25); }
   .faq__q { font-size: inherit; }
   .faq__q button {
     all: unset;
     box-sizing: border-box;
     width: 100%;
-    min-height: 64px;
-    padding: 16px 0;
+    min-height: 72px;
+    padding: 20px 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
     cursor: pointer;
     font-family: var(--font-heading);
-    font-size: 1.25rem;
-    line-height: 1.4;
+    font-size: clamp(1.375rem, 1.15rem + 0.9vw, 2rem);
+    line-height: 1.2;
     color: var(--ink);
   }
   .faq__q button:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; }
   .faq__icon {
-    width: 16px; height: 16px; flex: none;
+    width: 20px; height: 20px; flex: none;
     stroke: var(--terra); stroke-width: 1.5; fill: none;
     transition: transform 0.3s var(--ease);
   }

@@ -65,7 +65,7 @@ export function assertNothingPending(obj: unknown): void {
   if (DRAFT) return;
   const missing = collectPending(obj).filter((p) => p.required);
   if (missing.length === 0) return;
-  const list = missing.map((p) => `  • ${p.path} — ${p.label}`).join('\n');
+  const list = missing.map((p) => `  • ${p.path}: ${p.label}`).join('\n');
   throw new Error(
     `\n\nProduction build blocked: ${missing.length} required value(s) are still placeholders.\n` +
       `Fill them in src/content/site.ts, or build a preview with PUBLIC_DRAFT=true.\n\n${list}\n`,

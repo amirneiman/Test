@@ -10,7 +10,7 @@ const { process: p, images } = site;
       <Photo photo={images.movementA} sizes="(min-width: 1024px) 33vw, 100vw" fill />
     </div>
     <div class="flat s-text">
-      <h2 id="s4-heading" class="display s-heading">{p.eyebrow}<span aria-hidden="true">.</span><span class="sr-only"> — {p.srHeading}</span></h2>
+      <h2 id="s4-heading" class="display s-heading">{p.eyebrow}<span aria-hidden="true">.</span><span class="sr-only">: {p.srHeading}</span></h2>
       <ol class="s-steps" role="list">
         {p.steps.map((s) => (
           <li class="s-step">

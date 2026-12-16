@@ -106,7 +106,7 @@ const placeholders = [photo, ...(desktop ? [desktop] : [])]
         class:list={['ph', `ph--${which}`, { 'photo--fill': fill }, cls]}
         style={`--ratio: ${w} / ${h}`}
         role="img"
-        aria-label={`${p.alt} — מקום שמור לתמונה`}
+        aria-label={`${p.alt}. מקום שמור לתמונה`}
       >
         <svg viewBox={`0 0 ${w * 120} ${h * 120}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <rect width="100%" height="100%" fill="var(--sand)" />

@@ -1,0 +1,43 @@
+---
+/** S5 — a person, not a CV. Portrait block, the manifesto on cream, its last line closing it. */
+import { site } from '../../content/site';
+import { resolve } from '../../lib/pending';
+import Photo from '../Photo.astro';
+const { about, images } = site;
+const bg = resolve(about.background);
+const m = about.manifesto;
+---
+<section class="bento-sec" aria-labelledby="s5-heading">
+  <div class="bento about">
+    <div class="tile tile--photo a-pic">
+      <Photo photo={images.about} sizes="(min-width: 1024px) 41vw, 100vw" fill />
+    </div>
+    <div class="flat a-text">
+      <h2 id="s5-heading" class="sr-only">{about.srHeading}</h2>
+      <p class="display a-open">{m[0]}</p>
+      <p class="a-prose">{m[1]}</p>
+      <p class="display a-q">{m[2]}</p>
+      <p class="display a-t">{m[3]}</p>
+      <p class="a-prose">{m[4]}</p>
+      <p class="a-prose">{m[5]}</p>
+      <p class="display a-e">{m[6]}</p>
+      {bg.value && <p class:list={['a-bg', { 'is-draft': bg.isDraft }]}>{bg.value}</p>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .a-pic { aspect-ratio: 4 / 5; }
+  .a-text > * + * { margin-top: 18px; }
+  .a-open { font-size: clamp(2rem, 1.3rem + 2.8vw, 3.75rem); line-height: 1; }
+  .a-prose { max-width: 36em; }
+  .a-q { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.5rem); color: var(--terra); line-height: 1; margin-top: 28px !important; }
+  .a-t { font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem); line-height: 1.2; }
+  .a-bg { margin-top: 36px !important; padding-top: 16px; border-top: 1px solid rgb(46 38 32 / 0.18); font-size: var(--fs-small); color: var(--ink-quiet); }
+  .a-e { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.5rem); color: var(--moss); line-height: 1; margin-top: 28px !important; }
+
+  @media (min-width: 1024px) {
+    .a-pic { grid-column: 8 / -1; grid-row: 1; aspect-ratio: auto; }
+    .a-text { grid-column: 1 / span 7; grid-row: 1; padding-block: var(--pad); }
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+/** S8 — permission, not a push. One moss block for the heading and stamp; words and form on cream. */
+import { site } from '../../content/site';
+import WhatsAppLink from '../WhatsAppLink.astro';
+import ContactForm from '../ContactForm.astro';
+import Badge from '../Badge.astro';
+const { close } = site;
+---
+<section class="bento-sec" aria-labelledby="s8-heading" id="contact" data-contact>
+  <div class="bento closeb">
+    <div class="tile t-moss k-cta">
+      <h2 id="s8-heading" class="display k-heading">{close.heading}</h2>
+      <Badge class="k-badge" dot="terra" ink="var(--oat)" />
+    </div>
+    <div class="flat k-text">
+      <p class="k-body">{close.body}</p>
+      <WhatsAppLink class="k-btn" />
+      <div class="k-form"><ContactForm /></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .k-cta { min-height: 360px; justify-content: space-between; gap: 40px; }
+  .k-heading { font-size: clamp(3rem, 1.6rem + 7vw, 8rem); line-height: 0.9; letter-spacing: -0.035em; color: var(--citron); }
+  .closeb :global(.k-badge) { width: clamp(110px, 30vw, 170px); align-self: flex-end; }
+  .k-body { font-size: var(--fs-lead); line-height: 1.5; max-width: 26em; margin-bottom: 24px; }
+  .k-form { margin-top: 48px; }
+  @media (min-width: 1024px) {
+    .k-cta { grid-column: 1 / span 6; min-height: 620px; }
+    .k-text { grid-column: 7 / -1; padding-block: var(--pad); }
+  }
+</style>

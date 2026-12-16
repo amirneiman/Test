@@ -1,0 +1,36 @@
+---
+/**
+ * Mobile only. Appears after the visitor scrolls past S3 — once she understands
+ * what this is, it reads as convenience rather than pressure. Hidden again while
+ * the S8 contact options are on screen.
+ */
+import { site } from '../content/site';
+import WhatsAppLink from './WhatsAppLink.astro';
+---
+<div class="sticky" data-sticky aria-hidden="true">
+  <WhatsAppLink label={site.stickyBar.label} class="sticky__btn" />
+</div>
+<style>
+  .sticky {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 50;
+    height: calc(60px + env(safe-area-inset-bottom));
+    padding: 6px var(--gutter) env(safe-area-inset-bottom);
+    background: var(--oat);
+    border-top: 1px solid rgb(186 132 100 / 0.35);
+    display: flex;
+    align-items: center;
+    translate: 0 110%;
+    visibility: hidden;
+    transition: translate 0.35s var(--ease), visibility 0s linear 0.35s;
+  }
+  .sticky.is-visible {
+    translate: 0 0;
+    visibility: visible;
+    transition: translate 0.35s var(--ease), visibility 0s;
+  }
+  .sticky :global(.sticky__btn) { width: 100%; min-height: var(--tap); }
+  @media (min-width: 1024px) { .sticky { display: none; } }
+</style>

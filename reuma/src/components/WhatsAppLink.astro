@@ -1,0 +1,23 @@
+---
+/**
+ * WhatsApp is the primary contact. The prefilled message is not optional:
+ * an empty message box makes an anxious visitor abandon.
+ * While the number is pending the link is inert (href="#") and opens a dev alert —
+ * a plausible-looking number never appears in the code.
+ */
+import { site } from '../content/site';
+import { isPending } from '../lib/pending';
+
+interface Props { class?: string; label?: string }
+const { class: cls, label = site.whatsapp.label } = Astro.props;
+const { number, prefill, devAlert } = site.whatsapp;
+const live = !isPending(number);
+const href = live ? `https://wa.me/${number}?text=${encodeURIComponent(prefill)}` : '#';
+---
+<a
+  class:list={['btn', cls]}
+  href={href}
+  target={live ? '_blank' : undefined}
+  rel={live ? 'noopener' : undefined}
+  data-dev-alert={live ? undefined : devAlert}
+>{label}<span class="sr-only"> (וואטסאפ, נפתח בחלון חדש)</span></a>

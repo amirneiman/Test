@@ -1,0 +1,39 @@
+---
+/** S2 — make her feel known. Big sentences straight on the cream page; the orange as the one image. */
+import { site } from '../../content/site';
+import Photo from '../Photo.astro';
+const { recognition: r, images } = site;
+---
+<section class="bento-sec" aria-labelledby="s2-heading">
+  <div class="bento rec">
+    <div class="flat r-text">
+      <h2 id="s2-heading" class="r-lead">{r.lead}</h2>
+      <div class="r-said">
+        {r.sentences.map((s) => <p class="display">{s}</p>)}
+      </div>
+      <div class="r-close">
+        <p class="r-note">{r.close[0]}</p>
+        <p class="display r-answer">{r.close[1]}</p>
+      </div>
+    </div>
+    <div class="tile tile--photo r-pic">
+      <Photo photo={images.texture} sizes="(min-width: 1024px) 34vw, 100vw" fill />
+    </div>
+  </div>
+</section>
+
+<style>
+  .r-lead { font-family: var(--font-body); font-weight: 400; font-size: var(--fs-lead); line-height: 1.4; color: var(--ink-quiet); max-width: 22ch; }
+  .r-said { margin-top: 32px; }
+  .r-said p { font-size: clamp(2rem, 1.2rem + 3.4vw, 4rem); line-height: 1.05; padding-block: 0.18em; }
+  .r-said p:nth-child(2) { color: var(--terra); }
+  .r-close { margin-top: 48px; max-width: 34rem; }
+  .r-note { color: var(--ink-quiet); }
+  .r-answer { margin-top: 10px; font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem); line-height: 1.15; }
+  .r-pic { aspect-ratio: 4 / 5; }
+
+  @media (min-width: 1024px) {
+    .r-text { grid-column: 1 / span 8; align-self: center; }
+    .r-pic { grid-column: 9 / -1; }
+  }
+</style>

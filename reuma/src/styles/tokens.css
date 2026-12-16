@@ -1,8 +1,8 @@
-/* Design tokens. Licensed faces replace the two family names below — nowhere else. */
+/* Design tokens — from the brand book (ראומה, palette + type). */
 @font-face {
-  font-family: 'Frank Ruhl Libre';
-  src: url('/fonts/frank-ruhl-libre.woff2') format('woff2');
-  font-weight: 400 500;
+  font-family: 'Anomalia';
+  src: url('/fonts/anomalia.woff2') format('woff2');
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -15,39 +15,54 @@
 }
 
 :root {
-  --oat: #f7f3eb;   /* page ground */
-  --sand: #efe8da;  /* secondary sections, cards */
-  --clay: #ba8464;  /* quiet decoration, draft markings (not for small text: 2.9:1 on oat) */
-  --terra: #b05c3e; /* accent only: buttons, step numbers, rules, focus */
-  --ink: #2e2620;   /* all body text */
-  --ink-quiet: #6b5647; /* secondary text — 6.5:1 on oat, passes AA */
-  --terra-deep: #9a4f34; /* button hover */
+  /* Brand palette */
+  --earth: #2e2620;  /* text, the mark */
+  --moss: #36432e;   /* dark ground */
+  --olive: #6c6e54;  /* quiet neutral (4.7:1 on oat — fine for text) */
+  --citron: #c9c65b; /* lively accent — ONLY on dark grounds (5.7:1 on moss) */
+  --terra: #b05c3e;  /* warm accent — shapes and large type only (4.3:1 on oat) */
+  --sand: #dfd5c5;   /* secondary ground */
+  --oat: #f7f3eb;    /* main ground */
+  --clay: #ba8464;   /* decoration only */
 
-  --font-heading: 'Frank Ruhl Libre', 'Times New Roman', serif;
+  /* Roles */
+  --ink: var(--earth);
+  --ink-quiet: #5c4a3d; /* secondary text — 7.4:1 on oat, 5.6:1 on sand */
+  --moss-deep: #2b3625;
+
+  --font-display: 'Anomalia', 'Assistant', system-ui, sans-serif;
+  --font-heading: var(--font-display);
   --font-body: 'Assistant', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
 
-  --fs-hero: clamp(2.25rem, 1.6rem + 3.2vw, 4.5rem);      /* 36 → 72 */
-  --fs-h2: clamp(1.75rem, 1.35rem + 1.9vw, 2.875rem);     /* 28 → 46 */
-  --fs-said: clamp(1.5rem, 1.25rem + 1.1vw, 2.125rem);    /* S2 sentences */
-  --fs-body: clamp(1.0625rem, 1.03rem + 0.12vw, 1.125rem);/* 17 → 18 */
-  --fs-small: clamp(0.906rem, 0.89rem + 0.06vw, 0.9375rem);/* 14.5 → 15 */
+  --fs-mega: clamp(5.5rem, 2rem + 17vw, 17rem);           /* background words */
+  --fs-hero: clamp(2.75rem, 1.7rem + 5.2vw, 6.25rem);     /* 44 → 100 */
+  --fs-h2: clamp(2.25rem, 1.4rem + 3.6vw, 4.5rem);        /* 36 → 72 */
+  --fs-said: clamp(1.875rem, 1.2rem + 3vw, 4rem);         /* S2 sentences */
+  --fs-lead: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --fs-body: clamp(1.0625rem, 1.03rem + 0.12vw, 1.1875rem);
+  --fs-small: clamp(0.906rem, 0.89rem + 0.06vw, 0.9375rem);
 
-  --lh-body: 1.75;
-  --lh-heading: 1.2;
+  --lh-body: 1.7;
+  --lh-heading: 1.05;
 
   --gutter: 20px;
-  --section: 72px;
+  --section: 88px;
   --measure: 720px;
-  --wide: 1200px;
+  --wide: 1320px;
 
   --tap: 48px;
-  --radius: 2px;
+  --radius: 999px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* The brand pebble, as a border-radius. Two variants so repeats don't look stamped. */
+  --pebble: 47% 53% 44% 56% / 56% 46% 54% 44%;
+  --pebble-2: 58% 42% 52% 48% / 44% 56% 44% 56%;
+  --arch: 999px 999px 0 0;
 }
 
 @media (min-width: 768px) {
-  :root { --gutter: 48px; --section: 104px; }
+  :root { --gutter: 48px; --section: 128px; }
 }
 @media (min-width: 1024px) {
-  :root { --section: 128px; }
+  :root { --gutter: 64px; --section: 160px; }
 }

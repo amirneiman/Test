@@ -27,7 +27,7 @@ const domain = isPending(meta.domain) ? undefined : (meta.domain as string).repl
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{meta.title}</title>
     <meta name="description" content={meta.description} />
-    <meta name="theme-color" content="#F7F3EB" />
+    <meta name="theme-color" content="#36432E" />
     {DRAFT && <meta name="robots" content="noindex, nofollow" />}
     {domain && <link rel="canonical" href={`${domain}/`} />}
     <meta property="og:type" content="website" />
@@ -36,7 +36,7 @@ const domain = isPending(meta.domain) ? undefined : (meta.domain as string).repl
     <meta property="og:description" content={meta.description} />
     {domain && <meta property="og:url" content={`${domain}/`} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/frank-ruhl-libre.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/anomalia.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/assistant.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>document.documentElement.classList.add('js')</script>
   </head>

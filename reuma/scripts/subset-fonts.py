@@ -25,7 +25,7 @@ UNICODES = (
 )
 
 JOBS = [
-    ("FrankRuhlLibre.ttf", "frank-ruhl-libre.woff2", {"wght": (400, 500)}),
+    ("Anomalia-Regular.otf", "anomalia.woff2", None),  # licensed (AAA); source not committed
     ("Assistant.ttf", "assistant.woff2", {"wght": (400, 600)}),
 ]
 
@@ -41,7 +41,8 @@ for src, dst, axes in JOBS:
     sub.subset(font)
     # Clamp the weight axis after subsetting (doing it first trips a
     # fontTools edge case on empty glyphs in Assistant).
-    font = instancer.instantiateVariableFont(font, axes)
+    if axes:
+        font = instancer.instantiateVariableFont(font, axes)
     font.flavor = "woff2"
     font.save(OUT / dst)
     print(f"{dst}: {(OUT / dst).stat().st_size / 1024:.1f} KB")

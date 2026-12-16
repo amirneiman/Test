@@ -4,3 +4,6 @@ dist/
 .env
 .env.*
 !.env.example
+
+# licensed font source: only the web subset in public/fonts is committed
+fonts-src/Anomalia-*

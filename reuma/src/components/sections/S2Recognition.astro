@@ -1,47 +1,105 @@
 ---
-/** S2 — make her feel known. The four sentences are typographic blocks, not a list. */
+/**
+ * S2 — make her feel known. The four sentences are posters, not a list:
+ * huge Anomalia, alternating sides and colours, the orange-on-ash photo
+ * standing in an arch between them.
+ */
 import { site } from '../../content/site';
 import Photo from '../Photo.astro';
 const { recognition: r, images } = site;
 ---
-<section class="section section--sand" aria-labelledby="s2-heading">
-  <div class="container">
-    <h2 id="s2-heading" class="lead">{r.lead}</h2>
-    <div class="said-group">
-      {r.sentences.map((s) => <p class="said">{s}</p>)}
+<section class="rec section" aria-labelledby="s2-heading">
+  <div class="wide">
+    <h2 id="s2-heading" class="rec__lead">{r.lead}</h2>
+
+    <div class="rec__grid">
+      <div class="rec__said">
+        {r.sentences.map((s, i) => <p class={`said said--${i + 1}`}>{s}</p>)}
+      </div>
+      <div class="rec__arch">
+        <Photo photo={images.texture} sizes="(min-width: 1024px) 380px, 62vw" fill />
+      </div>
     </div>
-    <hr class="rule" />
-    <div class="close">
-      {r.close.map((line) => <p>{line}</p>)}
+
+    <div class="rec__close">
+      <span class="rec__pebble" aria-hidden="true"></span>
+      <div>
+        {r.close.map((line, i) => <p class={i === 1 ? 'rec__answer' : 'rec__note'}>{line}</p>)}
+      </div>
     </div>
-  </div>
-  <div class="container texture">
-    <Photo photo={images.texture} sizes="(min-width: 816px) 720px, calc(100vw - 40px)" />
   </div>
 </section>
 
 <style>
-  .lead {
+  .rec { background: var(--oat); overflow: hidden; }
+  .rec__lead {
     font-family: var(--font-body);
-    font-size: var(--fs-body);
+    font-size: var(--fs-lead);
+    line-height: 1.4;
     font-weight: 400;
-    line-height: var(--lh-body);
     color: var(--ink-quiet);
+    max-width: 22ch;
   }
-  .said-group { margin-block: 40px 48px; }
+
+  .rec__grid { position: relative; margin-top: 40px; }
+  .rec__said { position: relative; z-index: 1; }
   .said {
-    font-family: var(--font-heading);
+    font-family: var(--font-display);
     font-size: var(--fs-said);
-    line-height: 1.3;
-    padding-block: 18px;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    padding-block: 0.32em;
   }
-  @media (min-width: 768px) {
-    .said:nth-child(2) { padding-inline-start: 8%; }
-    .said:nth-child(3) { padding-inline-start: 3%; }
-    .said:nth-child(4) { padding-inline-start: 12%; }
+  .said--1 { color: var(--earth); }
+  .said--2 { color: var(--terra); text-align: end; }
+  .said--3 { color: var(--moss); }
+  .said--4 { color: var(--olive); text-align: end; }
+
+  .rec__arch {
+    width: 62vw;
+    max-width: 320px;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--arch);
+    overflow: hidden;
+    margin: 32px auto 0;
   }
-  .close { margin-top: 28px; }
-  .close p + p { margin-top: 6px; }
-  .close p:last-child { font-family: var(--font-heading); font-size: 1.25em; line-height: 1.45; }
-  .texture { margin-top: var(--section); }
+
+  .rec__close {
+    margin-top: 64px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    max-width: 40rem;
+  }
+  .rec__pebble {
+    flex: none;
+    width: 28px;
+    height: 32px;
+    margin-top: 8px;
+    background: var(--terra);
+    border-radius: var(--pebble);
+  }
+  .rec__note { color: var(--ink-quiet); }
+  .rec__answer {
+    margin-top: 10px;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+    line-height: 1.2;
+  }
+
+  @media (min-width: 1024px) {
+    .rec__grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      align-items: center;
+      gap: 48px;
+      margin-top: 56px;
+    }
+    .said { padding-block: 0.2em; font-size: min(var(--fs-said), 4.1vw); text-wrap: balance; }
+    .said--2 { text-align: start; padding-inline-start: 10%; }
+    .said--3 { padding-inline-start: 3%; }
+    .said--4 { text-align: start; padding-inline-start: 15%; }
+    .rec__arch { width: 100%; max-width: none; margin: 0; }
+    .rec__close { margin-top: 96px; margin-inline-start: 18%; }
+  }
 </style>

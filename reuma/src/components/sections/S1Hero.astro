@@ -1,78 +1,148 @@
 ---
-/** S1 — recognition, not impressiveness. Opens with the visitor, not with Reuma. */
+/**
+ * S1 — recognition, not impressiveness.
+ * Moss ground, the touch photo inside the brand pebble, a huge ghost "לחזור."
+ * behind it and the round stamp riding its edge.
+ */
 import { site } from '../../content/site';
 import Photo from '../Photo.astro';
 import WhatsAppLink from '../WhatsAppLink.astro';
 import Wordmark from '../Wordmark.astro';
+import Badge from '../Badge.astro';
 const { hero, images } = site;
 ---
-<header class="topbar">
-  <div class="topbar__inner"><Wordmark /></div>
-</header>
-<section class="hero" aria-labelledby="hero-heading">
-  <div class="hero__media">
-    <Photo
-      photo={images.heroWide}
-      desktop={images.heroPortrait}
-      sizes="100vw"
-      desktopSizes="(min-width: 1440px) 560px, 42vw"
-      eager
-      fill
-    />
-  </div>
-  <div class="hero__text">
-    <h1 id="hero-heading" class="hero__heading">
-      {hero.heading.map((line) => <span class="hero__line">{line}</span>)}
-    </h1>
-    <p class="hero__sub">{hero.sub}</p>
-    <WhatsAppLink label={hero.cta} class="hero__cta" />
-  </div>
-</section>
+<div class="hero-wrap on-dark">
+  <header class="topbar wide">
+    <Wordmark class="topbar__mark" />
+    <a class="topbar__link" href="#contact">בואי נדבר</a>
+  </header>
+
+  <section class="hero wide" aria-labelledby="hero-heading">
+    <p class="mega hero__ghost" aria-hidden="true">לחזור.</p>
+
+    <div class="hero__media">
+      <div class="hero__pebble">
+        <Photo
+          photo={images.hero}
+          sizes="(min-width: 1024px) min(40vw, 560px), 82vw"
+          eager
+          fill
+        />
+      </div>
+      <Badge class="hero__badge" dot="terra" ink="var(--citron)" />
+    </div>
+
+    <div class="hero__text">
+      <h1 id="hero-heading" class="hero__heading">
+        {hero.heading.map((line) => <span class="hero__line">{line}</span>)}
+      </h1>
+      <p class="hero__sub">{hero.sub}</p>
+      <WhatsAppLink label={hero.cta} class="hero__cta" />
+    </div>
+  </section>
+</div>
 
 <style>
-  .topbar { background: var(--oat); }
-  .topbar__inner {
-    max-width: var(--wide);
-    margin-inline: auto;
-    padding-inline: var(--gutter);
-    height: 56px;
+  .hero-wrap {
+    background: var(--moss);
+    color: var(--oat);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .topbar {
+    height: 72px;
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+  }
+  .topbar :global(.topbar__mark) { color: var(--citron); font-size: 2rem; }
+  .topbar__link {
+    font-weight: 600;
+    font-size: var(--fs-small);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    padding: 12px 0;
+    border-bottom: 1px solid rgb(247 243 235 / 0.4);
+    line-height: 1;
+  }
+  .topbar__link:hover { border-color: var(--citron); color: var(--citron); }
+
+  .hero {
+    position: relative;
+    display: grid;
+    padding-bottom: 56px;
   }
 
-  .hero__media { height: 44svh; min-height: 240px; }
-  .hero__text { padding: 28px var(--gutter) 44px; }
-  .hero__heading { font-size: var(--fs-hero); line-height: 1.12; letter-spacing: -0.005em; }
-  .hero__line { display: block; }
-  .hero__sub {
-    margin-top: 14px;
-    font-family: var(--font-heading);
-    font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.75rem);
-    color: var(--ink-quiet);
+  /* Ghost word — olive on moss, sits behind the photo */
+  .hero__ghost {
+    position: absolute;
+    top: 6px;
+    inset-inline-start: calc(-0.04em);
+    color: var(--olive);
+    opacity: 0.55;
+    z-index: 0;
   }
-  .hero__text :global(.hero__cta) { margin-top: 26px; }
+
+  .hero__media {
+    position: relative;
+    z-index: 1;
+    width: min(82vw, 420px);
+    margin-top: clamp(44px, 14vw, 72px);
+    margin-inline-start: auto; /* RTL: pushes the pebble to the left edge */
+  }
+  .hero__pebble {
+    aspect-ratio: 4 / 5;
+    border-radius: var(--pebble);
+    overflow: hidden;
+    background: var(--moss-deep);
+  }
+  .hero__media :global(.hero__badge) {
+    position: absolute;
+    width: clamp(108px, 30vw, 150px);
+    bottom: -28px;
+    inset-inline-start: -34px; /* RTL: right side, overlapping into the text area */
+  }
+
+  .hero__text { position: relative; z-index: 1; margin-top: 44px; }
+  .hero__heading { font-size: var(--fs-hero); line-height: 1.02; }
+  .hero__line { display: block; }
+  .hero__line:nth-child(2) { color: var(--citron); }
+  .hero__sub {
+    margin-top: 20px;
+    font-size: var(--fs-lead);
+    color: rgb(247 243 235 / 0.85);
+  }
+  .hero__text :global(.hero__cta) { margin-top: 32px; }
 
   @media (min-width: 768px) {
-    .hero__media { height: 52svh; }
-    .hero__text { padding-top: 48px; padding-bottom: 72px; }
+    .hero__media { width: min(56vw, 480px); }
   }
 
-  /* Desktop: split — type right, portrait left. Never full screen. */
+  /* Desktop: type on the right, pebble on the left; ghost word across the back. */
   @media (min-width: 1024px) {
+    .topbar { height: 96px; }
     .hero {
-      max-width: var(--wide);
-      margin-inline: auto;
-      padding-inline: var(--gutter);
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
+      grid-template-columns: 1.3fr 1fr;
       grid-template-areas: 'text media'; /* RTL: first column is on the right */
-      gap: clamp(40px, 6vw, 96px);
       align-items: center;
-      height: min(calc(88svh - 56px), 760px);
-      min-height: 520px;
-      padding-bottom: 40px;
+      column-gap: clamp(40px, 5vw, 96px);
+      min-height: min(calc(100svh - 96px), 860px);
+      padding-bottom: 72px;
     }
-    .hero__text { grid-area: text; padding: 0; }
-    .hero__media { grid-area: media; height: 100%; min-height: 0; }
+    .hero__ghost {
+      top: auto;
+      bottom: -0.12em;
+      inset-inline-start: auto;
+      inset-inline-end: -0.06em;
+    }
+    .hero__media { grid-area: media; width: min(40vw, 540px); margin: 0; justify-self: center; }
+    .hero__media :global(.hero__badge) { width: 168px; bottom: 6%; inset-inline-start: -84px; }
+    .hero__text { grid-area: text; margin: 0; padding-bottom: 6vh; }
+    .hero__sub { margin-top: 28px; }
+    .hero__heading { font-size: min(var(--fs-hero), 6.4vw); }
+    .hero__line { white-space: nowrap; }
   }
 </style>

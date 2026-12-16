@@ -153,8 +153,8 @@ export const site = {
       slot: 'מגע · 4:5',
     },
     pillarFood: {
-      src: 'salad.jpg',
-      alt: 'סלט יווני עם לחם ומטבל, על שולחן עץ, מלמעלה',
+      src: 'sandwich.jpg',
+      alt: 'כריך קלוי עם ירוקים, לצד קערת עגבניות ומלפפונים',
       ratio: [4, 5],
       slot: 'תזונה · 4:5',
     },

@@ -7,13 +7,11 @@ const { faq, images } = site;
 ---
 <section class="bento-sec" aria-labelledby="s7-heading">
   <div class="bento faqb">
-    <div class="tile t-olive f-head">
-      <h2 id="s7-heading" class="display faq__heading">{faq.srHeading}<span aria-hidden="true">?</span></h2>
-    </div>
     <div class="tile tile--photo f-pic">
       <Photo photo={images.space} sizes="(min-width: 1024px) 33vw, 100vw" fill />
     </div>
-    <div class="tile t-sand f-acc">
+    <div class="flat f-acc">
+    <h2 id="s7-heading" class="display faq__heading">{faq.srHeading}<span aria-hidden="true">?</span></h2>
     <div class="faq" data-accordion>
       {faq.items.map((item, i) => {
         const a = resolve(item.a);
@@ -39,23 +37,14 @@ const { faq, images } = site;
 </section>
 
 <style>
-  .f-head { min-height: 200px; justify-content: flex-end; }
-  .faq__heading { font-size: clamp(2.5rem, 1.5rem + 4vw, 5.5rem); line-height: 0.95; }
+  .faq__heading { font-size: clamp(2.5rem, 1.5rem + 4vw, 5.5rem); line-height: 0.95; color: var(--moss); margin-bottom: 28px; }
   .f-pic { aspect-ratio: 3 / 2; }
-  .f-acc { padding-block: 8px; }
   @media (min-width: 1024px) {
-    .faqb {
-      grid-template-areas:
-        'head head head head acc acc acc acc acc acc acc acc'
-        'pic pic pic pic acc acc acc acc acc acc acc acc';
-      grid-template-rows: 1fr 1fr;
-    }
-    .f-head { grid-area: head; }
-    .f-pic { grid-area: pic; aspect-ratio: auto; min-height: 280px; }
-    .f-acc { grid-area: acc; justify-content: center; }
+    .f-acc { grid-column: 1 / span 8; grid-row: 1; padding-block: var(--pad); }
+    .f-pic { grid-column: 9 / -1; grid-row: 1; aspect-ratio: auto; min-height: 480px; }
   }
-  .faq { }
-  .faq__item + .faq__item { border-top: 1px solid rgb(46 38 32 / 0.25); }
+  .faq__item { border-top: 1px solid rgb(46 38 32 / 0.18); }
+  .faq__item:last-child { border-bottom: 1px solid rgb(46 38 32 / 0.18); }
   .faq__q { font-size: inherit; }
   .faq__q button {
     all: unset;

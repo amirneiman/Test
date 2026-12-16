@@ -1,35 +1,36 @@
 ---
 /**
- * S6 — proof. Three quiet blocks; no carousel, no stars, no avatars.
+ * S6 — proof. On the cream page; no cards, no carousel, no stars, no avatars.
  * Renders only real testimonials in production; illustrative samples in draft.
  */
 import { site } from '../../content/site';
 import { resolve } from '../../lib/pending';
 const t = resolve(site.testimonials.items);
 const items = (t.value ?? []).slice(0, 3);
-const grounds = ['t-sand', 't-citron', 't-sand'];
 ---
 {items.length > 0 && (
   <section class="bento-sec" aria-labelledby="s6-heading">
     <h2 id="s6-heading" class="sr-only">{site.testimonials.srHeading}</h2>
-    <div class="bento tst">
-      {items.map((q, i) => (
-        <figure class={`tile ${grounds[i]} q`}>
-          <span class="q-mark display" aria-hidden="true">”</span>
-          <blockquote class:list={{ 'is-draft': t.isDraft }}><p class="display">{q.quote}</p></blockquote>
-          <figcaption>{q.attribution}</figcaption>
-        </figure>
-      ))}
+    <div class="flat tst">
+      <span class="q-mark display" aria-hidden="true">”</span>
+      <div class="quotes">
+        {items.map((q) => (
+          <figure class:list={['q', { 'is-draft': t.isDraft }]}>
+            <blockquote><p class="display">{q.quote}</p></blockquote>
+            <figcaption>{q.attribution}</figcaption>
+          </figure>
+        ))}
+      </div>
     </div>
   </section>
 )}
 
 <style>
-  .q { margin: 0; min-height: 300px; justify-content: space-between; gap: 20px; }
-  .q-mark { font-size: 6rem; line-height: 0.5; height: 0.35em; color: var(--terra); }
-  .t-citron .q-mark { color: var(--moss); }
+  .q-mark { display: block; font-size: clamp(6rem, 14vw, 10rem); line-height: 0.5; height: 0.4em; color: var(--terra); }
+  .quotes { display: grid; gap: 48px; margin-top: 24px; }
+  .q { margin: 0; border-top: 1px solid rgb(46 38 32 / 0.18); padding-top: 20px; }
   blockquote { margin: 0; }
   blockquote p { font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem); line-height: 1.25; }
-  figcaption { font-size: var(--fs-small); }
-  @media (min-width: 1024px) { .q { grid-column: span 4; min-height: 380px; } }
+  figcaption { margin-top: 14px; font-size: var(--fs-small); color: var(--ink-quiet); }
+  @media (min-width: 1024px) { .quotes { grid-template-columns: repeat(3, 1fr); } }
 </style>

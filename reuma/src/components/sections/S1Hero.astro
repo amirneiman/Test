@@ -1,7 +1,8 @@
 ---
 /**
- * S1 — recognition, not impressiveness. Bento: headline block in moss, the touch
- * photo tall beside it, and a row of brand blocks (wordmark, pebble, a second photo).
+ * S1 — recognition, not impressiveness. Two blocks only: the moss headline block
+ * and the touch photo, with the round stamp riding the photo. A quiet tagline
+ * band runs on the cream page underneath.
  */
 import { site } from '../../content/site';
 import Photo from '../Photo.astro';
@@ -22,37 +23,28 @@ const band = [...marquee, ...marquee, ...marquee];
         {hero.heading.map((line) => <span class="h-line">{line}</span>)}
       </h1>
       <div class="h-foot">
-        <p class="h-sub">{hero.sub}</p>
+        <p class="h-sub display">{hero.sub}</p>
         <WhatsAppLink label={hero.cta} />
       </div>
     </div>
 
-    <div class="tile tile--photo h-photo">
-      <Photo photo={images.hero} sizes="(min-width: 1024px) 41vw, 100vw" eager fill />
-    </div>
-
-    <div class="tile t-sand tile--center h-logo half">
-      <span class="h-logo__mark display" aria-hidden="true">ראומה.</span>
-    </div>
-
-    <div class="tile t-terra tile--center h-badge half">
-      <Badge class="h-badge__svg" dot="citron" ink="var(--oat)" />
-    </div>
-
-    <div class="tile tile--photo h-pic2">
-      <Photo photo={images.laugh} sizes="(min-width: 1024px) 18vw, 100vw" fill />
-    </div>
-
-    <div class="tile t-citron h-band" aria-hidden="true">
-      <div class="band__track">
-        {[0, 1].map(() => (
-          <span class="band__run">
-            {band.map((t) => <span class="band__item">{t}<span class="band__dot"></span></span>)}
-          </span>
-        ))}
+    <div class="h-media">
+      <div class="tile tile--photo h-photo">
+        <Photo photo={images.hero} sizes="(min-width: 1024px) 41vw, 100vw" eager fill />
       </div>
+      <Badge class="h-badge" dot="terra" ink="var(--oat)" />
     </div>
   </section>
+
+  <div class="band" aria-hidden="true">
+    <div class="band__track">
+      {[0, 1].map(() => (
+        <span class="band__run">
+          {band.map((t) => <span class="band__item">{t}<span class="band__dot"></span></span>)}
+        </span>
+      ))}
+    </div>
+  </div>
 </div>
 
 <style>
@@ -69,47 +61,42 @@ const band = [...marquee, ...marquee, ...marquee];
   .h-heading { font-size: clamp(2.5rem, 10.4vw, 8.75rem); line-height: 0.92; letter-spacing: -0.035em; }
   .h-line { display: block; }
   .h-line:nth-child(2) { color: var(--citron); }
-  .h-sub { font-family: var(--font-display); font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem); line-height: 1.15; margin-bottom: 22px; }
+  .h-sub { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem); line-height: 1.15; margin-bottom: 22px; }
 
+  .h-media { position: relative; }
   .h-photo { aspect-ratio: 4 / 5; }
-  .h-logo, .h-badge { aspect-ratio: 1; padding: 18px; }
-  .h-logo__mark { font-size: clamp(2.5rem, 11vw, 5rem); color: var(--earth); }
-  .h-badge :global(.h-badge__svg) { width: 78%; }
-  .h-pic2 { aspect-ratio: 3 / 2; }
+  .h-media :global(.h-badge) {
+    position: absolute;
+    width: clamp(104px, 28vw, 150px);
+    bottom: 16px;
+    inset-inline-start: 16px;
+    filter: drop-shadow(0 1px 8px rgb(46 38 32 / 0.25));
+  }
 
-  .h-band { padding: 18px 0; }
-  .band__track { display: flex; width: max-content; animation: band 60s linear infinite; }
+  .band { overflow: hidden; padding: clamp(18px, 2.4vw, 32px) 0; color: var(--moss); }
+  .band__track { display: flex; width: max-content; animation: band 70s linear infinite; }
   .band__run { display: flex; flex: none; }
   .band__item {
     display: inline-flex; align-items: center; gap: 0.5em; padding-inline-end: 0.5em;
-    font-family: var(--font-display); font-size: clamp(2rem, 1.4rem + 2.6vw, 3.75rem); line-height: 1; white-space: nowrap;
+    font-family: var(--font-display); font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3.5rem); line-height: 1; white-space: nowrap;
   }
-  .band__dot { width: 0.32em; height: 0.36em; border-radius: var(--pebble); background: var(--terra); }
+  .band__dot { width: 0.3em; height: 0.34em; border-radius: var(--pebble); background: var(--terra); }
   @keyframes band { to { transform: translateX(50%); } }
   @media (prefers-reduced-motion: reduce) { .band__track { animation: none; } }
 
   @media (min-width: 1024px) {
     .hero {
-      grid-template-rows: minmax(0, 1.5fr) minmax(0, 1fr) auto;
-      grid-template-areas:
-        'head head head head head head head photo photo photo photo photo'
-        'logo logo logo badge badge pic2 pic2 photo photo photo photo photo'
-        'band band band band band band band band band band band band';
+      grid-template-areas: 'head head head head head head head media media media media media';
       height: calc(100svh - var(--gap));
-      min-height: 720px;
-      max-height: 1040px;
-      grid-template-rows: minmax(0, 1.6fr) minmax(0, 1fr) auto;
+      min-height: 640px;
+      max-height: 980px;
     }
     .h-head { grid-area: head; min-height: 0; gap: 16px; }
     .h-heading { font-size: min(7.4vw, 9rem); }
     .h-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
     .h-sub { margin: 0; }
-    .h-photo { grid-area: photo; aspect-ratio: auto; }
-    .h-logo { grid-area: logo; aspect-ratio: auto; }
-    .h-logo__mark { font-size: min(6vw, 6.5rem); }
-    .h-badge { grid-area: badge; aspect-ratio: auto; }
-    .h-badge :global(.h-badge__svg) { width: min(86%, 190px); }
-    .h-pic2 { grid-area: pic2; aspect-ratio: auto; }
-    .h-band { grid-area: band; }
+    .h-media { grid-area: media; }
+    .h-photo { aspect-ratio: auto; height: 100%; }
+    .h-media :global(.h-badge) { width: 168px; bottom: 28px; inset-inline-start: 28px; }
   }
 </style>

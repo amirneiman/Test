@@ -1,51 +1,33 @@
 ---
-/** S8 — permission, not a push. Moss CTA block, the stamp, the wordmark, the form block. */
+/** S8 — permission, not a push. One moss block for the heading and stamp; words and form on cream. */
 import { site } from '../../content/site';
 import WhatsAppLink from '../WhatsAppLink.astro';
 import ContactForm from '../ContactForm.astro';
 import Badge from '../Badge.astro';
-import Shape from '../Shape.astro';
 const { close } = site;
 ---
 <section class="bento-sec" aria-labelledby="s8-heading" id="contact" data-contact>
   <div class="bento closeb">
     <div class="tile t-moss k-cta">
       <h2 id="s8-heading" class="display k-heading">{close.heading}</h2>
-      <div>
-        <p class="k-body">{close.body}</p>
-        <WhatsAppLink class="k-btn" />
-      </div>
+      <Badge class="k-badge" dot="terra" ink="var(--oat)" />
     </div>
-    <div class="tile t-sand k-form">
-      <ContactForm />
-    </div>
-    <div class="tile t-terra tile--center k-badge half">
-      <Badge class="k-badge__svg" dot="citron" ink="var(--oat)" />
-    </div>
-    <div class="tile t-citron tile--center k-shape half">
-      <Shape kind="arches" class="k-arches" color="var(--moss)" />
+    <div class="flat k-text">
+      <p class="k-body">{close.body}</p>
+      <WhatsAppLink class="k-btn" />
+      <div class="k-form"><ContactForm /></div>
     </div>
   </div>
 </section>
 
 <style>
-  .k-cta { min-height: 420px; justify-content: space-between; gap: 40px; }
+  .k-cta { min-height: 360px; justify-content: space-between; gap: 40px; }
   .k-heading { font-size: clamp(3rem, 1.6rem + 7vw, 8rem); line-height: 0.9; letter-spacing: -0.035em; color: var(--citron); }
+  .closeb :global(.k-badge) { width: clamp(110px, 30vw, 170px); align-self: flex-end; }
   .k-body { font-size: var(--fs-lead); line-height: 1.5; max-width: 26em; margin-bottom: 24px; }
-  .k-badge, .k-shape { aspect-ratio: 1; padding: 18px; }
-  .k-badge :global(.k-badge__svg) { width: 80%; }
-  .closeb :global(.k-arches) { width: 42%; }
+  .k-form { margin-top: 48px; }
   @media (min-width: 1024px) {
-    .closeb {
-      grid-template-areas:
-        'cta cta cta cta cta cta cta form form form form form'
-        'badge badge badge shape shape shape shape form form form form form';
-    }
-    .k-cta { grid-area: cta; min-height: 520px; }
-    .k-form { grid-area: form; justify-content: center; }
-    .k-badge { grid-area: badge; aspect-ratio: auto; min-height: 280px; }
-    .k-badge :global(.k-badge__svg) { width: min(70%, 220px); }
-    .k-shape { grid-area: shape; aspect-ratio: auto; }
-    .closeb :global(.k-arches) { width: 90px; }
+    .k-cta { grid-column: 1 / span 6; min-height: 620px; }
+    .k-text { grid-column: 7 / -1; padding-block: var(--pad); }
   }
 </style>

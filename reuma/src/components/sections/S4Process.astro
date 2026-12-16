@@ -1,55 +1,41 @@
 ---
-/** S4 — הדרך חזרה. Each step is a colour block with a giant number; step 02 is never shortened. */
+/** S4 — הדרך חזרה. Steps on the cream page with big terra numbers; one photo block. Step 02 is never shortened. */
 import { site } from '../../content/site';
 import Photo from '../Photo.astro';
-import Shape from '../Shape.astro';
 const { process: p, images } = site;
-const grounds = ['t-sand', 't-olive', 't-citron', 't-moss'];
 ---
 <section class="bento-sec" aria-labelledby="s4-heading">
   <div class="bento proc">
-    <div class="tile t-moss s-head">
-      <h2 id="s4-heading" class="display s-heading">{p.eyebrow}<span aria-hidden="true">.</span><span class="sr-only"> — {p.srHeading}</span></h2>
-      <Shape kind="pebble" class="s-shape" color="var(--terra)" />
-    </div>
     <div class="tile tile--photo s-pic">
       <Photo photo={images.movementA} sizes="(min-width: 1024px) 33vw, 100vw" fill />
     </div>
-    <ol class="s-steps" role="list">
-      {p.steps.map((s, i) => (
-        <li class={`tile ${grounds[i]} s-step`}>
-          <span class="display s-n ltr" aria-hidden="true">{s.n}</span>
-          <div>
+    <div class="flat s-text">
+      <h2 id="s4-heading" class="display s-heading">{p.eyebrow}<span aria-hidden="true">.</span><span class="sr-only"> — {p.srHeading}</span></h2>
+      <ol class="s-steps" role="list">
+        {p.steps.map((s) => (
+          <li class="s-step">
+            <span class="display s-n ltr" aria-hidden="true">{s.n}</span>
             <h3 class="display s-title"><span class="sr-only">{s.n} · </span>{s.title}</h3>
             <p class="s-body">{s.body}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
+          </li>
+        ))}
+      </ol>
+    </div>
   </div>
 </section>
 
 <style>
-  .s-head { min-height: 260px; justify-content: space-between; }
-  .s-heading { font-size: clamp(2.75rem, 1.6rem + 5vw, 6rem); color: var(--citron); }
-  .proc :global(.s-shape) { width: 72px; align-self: flex-end; }
   .s-pic { aspect-ratio: 4 / 5; }
-  .s-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap); }
-  .s-step { min-height: 260px; justify-content: space-between; gap: 28px; }
-  .s-n { font-size: clamp(4rem, 2.8rem + 5vw, 7.5rem); line-height: 0.8; letter-spacing: -0.04em; }
-  .s-title { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem); line-height: 1; }
+  .s-heading { font-size: clamp(2.5rem, 1.5rem + 4.2vw, 5.5rem); color: var(--moss); }
+  .s-steps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 40px; }
+  .s-step { border-top: 1px solid rgb(46 38 32 / 0.18); padding-top: 20px; }
+  .s-n { display: block; font-size: clamp(3rem, 2rem + 3.4vw, 5rem); line-height: 0.85; color: var(--terra); letter-spacing: -0.04em; }
+  .s-title { margin-top: 14px; font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.5rem); line-height: 1; }
   .s-body { margin-top: 10px; max-width: 34em; }
 
   @media (min-width: 1024px) {
-    .proc {
-      grid-template-areas:
-        'head head head head steps steps steps steps steps steps steps steps'
-        'pic pic pic pic steps steps steps steps steps steps steps steps';
-      grid-template-rows: auto 1fr;
-    }
-    .s-head { grid-area: head; }
-    .s-pic { grid-area: pic; aspect-ratio: auto; min-height: 420px; }
-    .s-steps { grid-area: steps; grid-template-columns: 1fr 1fr; }
-    .s-step { min-height: 340px; }
+    .s-pic { grid-column: 1 / span 4; aspect-ratio: auto; min-height: 640px; }
+    .s-text { grid-column: 5 / -1; padding-block: var(--pad); }
+    .s-steps { grid-template-columns: 1fr 1fr; gap: 48px; }
   }
 </style>
